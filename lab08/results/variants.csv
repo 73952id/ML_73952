@@ -1,0 +1,9 @@
+variant,source,method,backend,test_accuracy,artifact,size_bytes,reload_max_error,dynamic_scope,parameters_fp32_source,batch1_median_ms,batch128_median_ms
+baseline,baseline,FP32,PyTorch CPU,0.8737,models/baseline.pt,4086402,0.0,,1018858,0.80045,22.6276
+dynamic_quant,baseline,dynamic quant,fbgemm,0.8742,models/dynamic_quant.pt,1043443,0.0,Linear only,1018858,0.45225000000000004,20.54385
+static_quant,baseline,static quant,fbgemm,0.8733,models/static_quant.pt,1067240,0.0,,1018858,0.49295,19.65905
+onnx_fp32,baseline,ONNX FP32,ONNX Runtime CPU,0.8737,models/baseline.onnx,4076890,5.7220458984375e-06,,1018858,0.3015,9.266449999999999
+pruned,pruned,FP32 physically pruned,PyTorch CPU,0.8814,models/pruned.pt,3080838,0.0,,767450,0.58455,16.1458
+distilled,distilled,FP32 distilled,PyTorch CPU,0.8577,models/distilled.pt,423377,0.0,,103018,0.39244999999999997,15.39615
+pruned_quant,pruned,static quant,fbgemm,0.8831,models/pruned_quant.pt,815770,0.0,,767450,0.369,18.942749999999997
+distilled_quant,distilled,static quant,fbgemm,0.862,models/distilled_quant.pt,130075,0.0,,103018,0.33815,15.11435

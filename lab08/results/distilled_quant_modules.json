@@ -1,0 +1,8 @@
+{
+  "conv1": "torch.ao.nn.quantized.modules.conv.Conv2d",
+  "conv2": "torch.ao.nn.quantized.modules.conv.Conv2d",
+  "fc1": "torch.ao.nn.quantized.modules.linear.Linear",
+  "fc1._packed_params": "torch.ao.nn.quantized.modules.linear.LinearPackedParams",
+  "fc2": "torch.ao.nn.quantized.modules.linear.Linear",
+  "fc2._packed_params": "torch.ao.nn.quantized.modules.linear.LinearPackedParams"
+}

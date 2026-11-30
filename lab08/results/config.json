@@ -1,0 +1,31 @@
+{
+  "seed": 42,
+  "backend": "fbgemm",
+  "device": "cpu",
+  "torch_threads": 2,
+  "calibration_rows": 500,
+  "calibration_seed": 42,
+  "calibration_batch": 50,
+  "calibration_source": "random subset of Lab 07 train partition only",
+  "test_rows": 10000,
+  "preprocessing": "float32 /255, mean .2860, std .3530",
+  "source_files": {
+    "baseline": "teacher.pt",
+    "pruned": "structured_25.pt",
+    "distilled": "student_distilled.pt"
+  },
+  "source_sha256": {
+    "baseline": "e33cc61f80367cae9d629ea5081d4c3778dde8e108172dabfd9139cd817efd17",
+    "pruned": "76a9b292658e7c2141b5f216a7ae848d9863f86cd68d06942c773f6803f65b72",
+    "distilled": "196363e3bc5b230ff9a7c73ee4ccd056d83e3a868b0f3f073bd086797bb9f22d"
+  },
+  "dynamic_modules": [
+    "Linear"
+  ],
+  "static_method": "FX post-training quantization",
+  "static_qconfig": "QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=True){}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){})",
+  "storage": "all PyTorch variants: serialized, reloaded TorchScript; ONNX stored separately",
+  "latency": "3 rounds in shuffled order; batch1 100 runs/20 warmups, batch128 20 runs/5 warmups",
+  "onnx_opset": 17,
+  "onnx_absolute_tolerance": 0.0001
+}

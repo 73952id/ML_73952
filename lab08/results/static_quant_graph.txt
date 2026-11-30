@@ -1,0 +1,21 @@
+graph():
+    %x : [num_users=1] = placeholder[target=x]
+    %conv1_input_scale_0 : [num_users=1] = get_attr[target=conv1_input_scale_0]
+    %conv1_input_zero_point_0 : [num_users=1] = get_attr[target=conv1_input_zero_point_0]
+    %quantize_per_tensor : [num_users=1] = call_function[target=torch.quantize_per_tensor](args = (%x, %conv1_input_scale_0, %conv1_input_zero_point_0, torch.quint8), kwargs = {})
+    %conv1 : [num_users=1] = call_module[target=conv1](args = (%quantize_per_tensor,), kwargs = {})
+    %relu : [num_users=1] = call_method[target=relu](args = (%conv1,), kwargs = {})
+    %max_pool2d : [num_users=1] = call_function[target=torch.nn.functional.max_pool2d](args = (%relu, 2), kwargs = {stride: None, padding: 0, dilation: 1, ceil_mode: False, return_indices: False})
+    %conv2 : [num_users=1] = call_module[target=conv2](args = (%max_pool2d,), kwargs = {})
+    %relu_1 : [num_users=1] = call_method[target=relu](args = (%conv2,), kwargs = {})
+    %max_pool2d_1 : [num_users=1] = call_function[target=torch.nn.functional.max_pool2d](args = (%relu_1, 2), kwargs = {stride: None, padding: 0, dilation: 1, ceil_mode: False, return_indices: False})
+    %dequantize_6 : [num_users=1] = call_method[target=dequantize](args = (%max_pool2d_1,), kwargs = {})
+    %flatten : [num_users=1] = call_method[target=flatten](args = (%dequantize_6, 1), kwargs = {})
+    %_scale_4 : [num_users=1] = get_attr[target=_scale_4]
+    %_zero_point_4 : [num_users=1] = get_attr[target=_zero_point_4]
+    %quantize_per_tensor_7 : [num_users=1] = call_function[target=torch.quantize_per_tensor](args = (%flatten, %_scale_4, %_zero_point_4, torch.quint8), kwargs = {})
+    %fc1 : [num_users=1] = call_module[target=fc1](args = (%quantize_per_tensor_7,), kwargs = {})
+    %relu_2 : [num_users=1] = call_method[target=relu](args = (%fc1,), kwargs = {})
+    %fc2 : [num_users=1] = call_module[target=fc2](args = (%relu_2,), kwargs = {})
+    %dequantize_10 : [num_users=1] = call_method[target=dequantize](args = (%fc2,), kwargs = {})
+    return dequantize_10
