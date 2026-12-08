@@ -1,0 +1,39 @@
+{
+  "seed": 42,
+  "warmup": 10,
+  "repetitions": 100,
+  "rounds": 3,
+  "device": "cpu",
+  "dtype": "float32",
+  "main_threads": 2,
+  "interop_threads": 1,
+  "batch_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "thread_counts": [
+    1,
+    2,
+    4,
+    8,
+    12
+  ],
+  "matmul_sizes": [
+    128,
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "add_elements": 16777216,
+  "protocol_sha256": "7075ad25862bc93aba4669351d0f24e718857dd578af9309706cc86048a8abf8",
+  "checkpoint_sha256": "e33cc61f80367cae9d629ea5081d4c3778dde8e108172dabfd9139cd817efd17",
+  "onnx_sha256": "7f0deaba856cb1677b24f78d898a0c485b961a1a3bb830eceb09868ff0511f8c",
+  "source_sha256": "f8f2b7bac98ff8a80ee0a2099f806f261b280741d14eadcca39f382441c72592"
+}

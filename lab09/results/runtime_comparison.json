@@ -1,0 +1,20 @@
+{
+  "max_logit_error": 1.430511474609375e-06,
+  "paired_differences_ms": [
+    0.8097500000000001,
+    0.67665,
+    0.7857000000000001
+  ],
+  "paired_difference_range_ms": [
+    0.67665,
+    0.8097500000000001
+  ],
+  "all_rounds_same_direction": true,
+  "median_gap_ms": 0.7857000000000001,
+  "within_backend_round_range_ms": {
+    "pytorch": 0.16615000000000002,
+    "onnxruntime": 0.033049999999999996
+  },
+  "gap_exceeds_largest_round_range": true,
+  "interpretation": "Three rounds only; local descriptive evidence, no strong significance claim."
+}
