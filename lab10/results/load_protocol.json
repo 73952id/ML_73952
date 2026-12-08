@@ -1,0 +1,28 @@
+{
+  "server": "uvicorn, 1 worker, sync FastAPI endpoint",
+  "model": "ONNX FP32, 2 intra-op / 1 inter-op threads",
+  "users": [
+    1,
+    10,
+    50,
+    100
+  ],
+  "warmup": "10 startup forwards + 10 HTTP requests",
+  "run_seconds_per_level": 20,
+  "spawn_rate": "target users per second",
+  "stats_reset": "after spawn complete",
+  "wait_time_seconds": [
+    0.01,
+    0.05
+  ],
+  "input": "fixed first official Fashion-MNIST test image",
+  "client_and_server": "same laptop, loopback HTTP; client competes for CPU",
+  "latency_boundary": "Locust HTTP round trip incl. serialization, validation and queueing",
+  "offline_lab09": {
+    "p50_ms": 1.1267,
+    "p95_ms": 2.021955,
+    "p99_ms": 2.3839719999999995
+  },
+  "comparison_limit": "Lab09 main percentiles use PyTorch eager, not ONNX; different runtime and HTTP boundary.",
+  "percentiles": "Locust aggregated response-time histograms; rounded, not exact raw-call percentiles"
+}

@@ -1,0 +1,18 @@
+{
+  "artifact": "../lab08/results/models/baseline.onnx",
+  "variant": "onnx_fp32",
+  "lab08_accuracy": 0.8737,
+  "regression_threshold": 0.8537,
+  "fixture_rows": 1000,
+  "fixture_selection": "first 1000 official test IDs, fixed before the regression run",
+  "normalization": {
+    "mean": 0.286,
+    "std": 0.353,
+    "raw_divisor": 255
+  },
+  "model_sha256": "7f0deaba856cb1677b24f78d898a0c485b961a1a3bb830eceb09868ff0511f8c",
+  "fixture_sha256": "cdc64078eb642727e93a18c0207b43f1286032a9be505224cce7df75e29bd833",
+  "backend": "ONNX Runtime CPUExecutionProvider",
+  "intra_op_threads": 2,
+  "inter_op_threads": 1
+}
