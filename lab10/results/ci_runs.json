@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "label": "Passing push run",
+    "conclusion": "success",
+    "head_sha": "a5caaab8a5811143779ae8e82ca1355d41cf4cd0",
+    "id": 48134448265,
+    "html_url": "https://github.com/73952id/ML_73952/actions/runs/48134448265",
+    "event": "push"
+  },
+  {
+    "label": "Deliberate failing demonstration",
+    "conclusion": "failure",
+    "head_sha": "a5caaab8a5811143779ae8e82ca1355d41cf4cd0",
+    "id": 48134533748,
+    "html_url": "https://github.com/73952id/ML_73952/actions/runs/48134533748",
+    "event": "workflow_dispatch",
+    "expected_failure": "test_deliberate_ci_demonstration"
+  }
+]

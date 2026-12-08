@@ -38,6 +38,7 @@ The workflow is .github/workflows/lab10.yml. On every push, GitHub checks out th
 
 Manual workflow_dispatch has a boolean deliberate_failure. With true, test_deliberate_ci_demonstration fails with an explicit intentional-failure message. Ordinary pushes and manual runs with false keep that switch off. The failed run demonstrates actual test failure, not a simulated red badge or an ignored error.
 
-GitHub execution evidence is pending the first remote run.
+- [Passing push run](https://github.com/73952id/ML_73952/actions/runs/48134448265): **success**, commit `a5caaab`.
+- [Deliberate failing demonstration](https://github.com/73952id/ML_73952/actions/runs/48134533748): **failure**, commit `a5caaab`.
 
 Sections 6-7, including drift monitoring, request logging and retraining policy, are outside this version.
