@@ -44,4 +44,4 @@ Every request is logged to `logs/requests.jsonl`; unsuccessful requests have nul
 
 `retraining_policy.md` defines the three-consecutive-days or >5-percentage-point accuracy-drop trigger and two hidden-debt sources. This is a written policy, not a claim that three days were observed. Mean-brightness drift can miss other distribution changes and can be affected by correlated traffic.
 
-`deployment.md` gives the local musical-project startup and verification commands. `results/project_deployment.json` records actual HTTP verification. The local deployment needs a running process; no public host is claimed. Docker is optional. All seven manual sections are covered.
+`../project/deployment.md` gives the local musical-project startup and verification commands. `../project/results/project_deployment.json` records actual HTTP verification. The local deployment needs a running process; no public host is claimed. Docker is optional. All seven manual sections are covered.

@@ -1,6 +1,6 @@
 # A Local Tool for Organizing Music by Genre
 
-Mariia Liutenko · 73952
+Mariia Liutenko Â· 73952
 
 This prototype suggests a genre for local music files. Confident suggestions become tags in an exported CSV. Uncertain suggestions wait for a person to choose the final tag. Audio is processed on this computer.
 
@@ -73,3 +73,5 @@ Prediction latency is measured after 20 warm-up forwards, over 200 batch-one for
 The next study is full FMA-small training and then INT8 quantization, with the same held-out split. Neither full-data performance nor INT8 gains are claimed by this pilot.
 
 Data source: [official FMA repository](https://github.com/mdeff/fma).
+
+Local deployment instructions are in [deployment.md](deployment.md). Run `python -m project.src.check_deployment` to verify the running prototype; recorded evidence is in `results/project_deployment.json`.

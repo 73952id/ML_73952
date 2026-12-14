@@ -19,7 +19,7 @@ def main():
     ort_median=float(ort_rounds.onnxruntime.median())
     ci=json.loads((OUT/'ci_runs.json').read_text()) if (OUT/'ci_runs.json').exists() else []
     monitoring=json.loads((OUT/'monitoring_demo.json').read_text())
-    deployment=json.loads((OUT/'project_deployment.json').read_text())
+    deployment=json.loads((ROOT.parent/'project/results/project_deployment.json').read_text())
     table='| Users | Requests | Failures | p50 ms | p95 ms | p99 ms | Requests/s |\n|---|---:|---:|---:|---:|---:|---:|\n'
     for r in loads.to_dict('records'):
         table+=f"| {r['users']} | {r['requests']} | {r['failures']} | {r['p50_ms']:.1f} | {r['p95_ms']:.1f} | {r['p99_ms']:.1f} | {r['requests_per_second']:.2f} |\n"
@@ -76,7 +76,7 @@ Two hidden-debt sources are documented: (1) coupling among preprocessing constan
 
 ## 7. Commit and deployed individual-project prototype
 
-The music project was deployed locally at **{deployment['url']}** and verified at {deployment['verified_at_utc']}. The actual page/config/prediction responses returned **{deployment['page_status']}/{deployment['config_status']}/{deployment['prediction_status']}**. An actual cached FMA test clip (ID {deployment['sample_track_id']}) was sent via HTTP; the prototype returned **{deployment['response']['suggested_genre']}**, status **{deployment['response']['status']}**. The model SHA256 and complete response are recorded in results/project_deployment.json. Startup and verification commands are in deployment.md.
+The music project was deployed locally at **{deployment['url']}** and verified at {deployment['verified_at_utc']}. The actual page/config/prediction responses returned **{deployment['page_status']}/{deployment['config_status']}/{deployment['prediction_status']}**. An actual cached FMA test clip (ID {deployment['sample_track_id']}) was sent via HTTP; the prototype returned **{deployment['response']['suggested_genre']}**, status **{deployment['response']['status']}**. The model SHA256 and complete response are recorded in ../project/results/project_deployment.json. Startup and verification commands are in ../project/deployment.md.
 
 This is a local CPU deployment and needs its process to remain running; it is not a public cloud endpoint. The original music model's quality target is still not reached, so this milestone demonstrates working inference/review rather than a new accuracy claim. Docker is optional in the manual. The completed lab, log evidence and deployment verification are committed as the final milestone; current GitHub Actions evidence is retained above.
 '''

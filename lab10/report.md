@@ -56,6 +56,6 @@ Two hidden-debt sources are documented: (1) coupling among preprocessing constan
 
 ## 7. Commit and deployed individual-project prototype
 
-The music project was deployed locally at **http://127.0.0.1:8765** and verified at 2026-12-14T18:39:17.447611+00:00. The actual page/config/prediction responses returned **200/200/200**. An actual cached FMA test clip (ID 13706) was sent via HTTP; the prototype returned **Hip-Hop**, status **needs_review**. The model SHA256 and complete response are recorded in results/project_deployment.json. Startup and verification commands are in deployment.md.
+The music project was deployed locally at **http://127.0.0.1:8765** and verified at 2026-12-14T18:39:17.447611+00:00. The actual page/config/prediction responses returned **200/200/200**. An actual cached FMA test clip (ID 13706) was sent via HTTP; the prototype returned **Hip-Hop**, status **needs_review**. The model SHA256 and complete response are recorded in ../project/results/project_deployment.json. Startup and verification commands are in ../project/deployment.md.
 
 This is a local CPU deployment and needs its process to remain running; it is not a public cloud endpoint. The original music model's quality target is still not reached, so this milestone demonstrates working inference/review rather than a new accuracy claim. Docker is optional in the manual. The completed lab, log evidence and deployment verification are committed as the final milestone; current GitHub Actions evidence is retained above.

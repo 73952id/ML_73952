@@ -9,7 +9,7 @@ import pandas as pd
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECT = ROOT.parent/'project'
+PROJECT = ROOT
 
 
 def main():
