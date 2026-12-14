@@ -1,0 +1,53 @@
+name: Full music project training
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-full-training
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: project/requirements.txt
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch==2.3.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r project/requirements.txt
+      - name: Download official FMA-small and verify audio CRC
+        run: python -m project.src.download --full --workers 16
+      - name: Prepare five-second spectrograms
+        run: python -m project.src.cache
+      - name: Train, select on validation, quantize and evaluate
+        run: python -m project.src.train --epochs 40 --patience 10
+      - name: Save results and trained models
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: music-project-results
+          path: project/results/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Save resumable training checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: music-project-checkpoint
+          path: project/data/full_training_checkpoint.pt
+          retention-days: 7
+          if-no-files-found: ignore

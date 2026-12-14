@@ -9,10 +9,20 @@ from .audio import ROOT, prepare
 
 
 class Predictor:
-    def __init__(self):
+    def __init__(self, variant=None):
         torch.set_num_threads(2)
         self.config = json.loads((ROOT / 'results' / 'model_config.json').read_text(encoding='utf-8'))
-        self.model = torch.jit.load(str(ROOT / 'results' / 'genre_cnn.pt'), map_location='cpu').eval()
+        if variant is not None:
+            settings = self.config.get('variants', {}).get(variant)
+            if settings is None:
+                raise ValueError(f'No saved variant: {variant}')
+            self.config = dict(self.config, **settings, selected_variant=variant)
+        if self.config.get('selected_variant') == 'int8':
+            if 'fbgemm' not in torch.backends.quantized.supported_engines:
+                raise RuntimeError('The selected INT8 model requires fbgemm on Intel/AMD CPU.')
+            torch.backends.quantized.engine = 'fbgemm'
+        artifact = self.config.get('artifact', 'results/genre_cnn.pt')
+        self.model = torch.jit.load(str(ROOT / artifact), map_location='cpu').eval()
         with torch.inference_mode():
             for _ in range(20):
                 self.model(torch.zeros(1, 1, 64, 216))
@@ -37,5 +47,6 @@ class Predictor:
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('audio')
+    parser.add_argument('--variant', choices=['fp32','int8'])
     args = parser.parse_args()
-    print(json.dumps(Predictor().predict(args.audio), indent=2))
+    print(json.dumps(Predictor(args.variant).predict(args.audio), indent=2))

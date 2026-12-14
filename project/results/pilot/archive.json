@@ -1,0 +1,18 @@
+{
+  "scope": "Original 560-track pilot, preserved before full-data training",
+  "files": {
+    "app_preview.png": "2cfd46b7b33276754b4a87845b9e823d7ba7e856a155037805520f902ef9d328",
+    "classification_report.json": "1b45009a0d42b0002a9f3b80d7a083607db389e387fc2b6947b488d58fff25cf",
+    "confusion_matrix.csv": "713378a8f70486abf2f2596881b31cb2e4493934f16d626477f98d2d05861999",
+    "data_audit.json": "333fc8f2877839a76adf734dac7cefd1f86df1ba3713660045ae703d96b4e628",
+    "example_spectrogram.png": "645ffe29c54e54a51c19b7cb4c4a25b0052cea676ba3d152f601d6455d6a3578",
+    "genre_cnn.pt": "8db286f6dda036b7d38d09b53c7bcbc16d8896bea2483c6e1500e0ea5f16948c",
+    "history.csv": "25b4239e29653844dc82db349946c4dabbe2c181eba510db996103098304a096",
+    "manifest.csv": "e08b3fd85a98d1d3b3ac986c501dd9a2c706287187bcf6d6a1e61bec242cf9b3",
+    "metrics.json": "ac84a6a47c67bd0a3457b5bd60dd7ec7f21f1f30518f51d32325ee3133975c07",
+    "model_config.json": "11f63d1bfe36b6a9dc2754f302d46101c4656593a44fba2c7d900c22faeef885",
+    "project_deployment.json": "b3a36234e13c4d70b74a523709bfa57ab72af715c1a0d4fa12a6de6805983059",
+    "test_predictions.csv": "545046e7bc8a16921c522e668434ae81416124e9c6dd22c15b8acd7ce84b46e8",
+    "timings.csv": "a5e04428cec150061aaf3fd0c292052562155bf7373aaec0ac5b32662da27f58"
+  }
+}

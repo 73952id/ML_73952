@@ -16,7 +16,7 @@ body{font:16px system-ui,sans-serif;max-width:1050px;margin:45px auto;padding:0 
 <script>
 let config, results=[];
 const files=document.querySelector('#files'), message=document.querySelector('#message'), analyze=document.querySelector('#analyze');
-const ready=fetch('/config').then(r=>r.json()).then(c=>{config=c;document.querySelector('#scope').textContent='Pilot model · 8 genres · 560 FMA-small tracks · automatic-tag threshold: '+(c.threshold>1?'disabled (validation target not reached)':(100*c.threshold).toFixed(1)+'%');}).catch(()=>{message.textContent='Cannot load the model configuration.';analyze.disabled=true;});
+const ready=fetch('/config').then(r=>r.json()).then(c=>{config=c;document.querySelector('#scope').textContent='Model · '+c.genres.length+' genres · '+c.training_scope+' · automatic-tag threshold: '+(c.threshold>1?'disabled (validation target not reached)':(100*c.threshold).toFixed(1)+'%');}).catch(()=>{message.textContent='Cannot load the model configuration.';analyze.disabled=true;});
 function render(){
  const body=document.querySelector('#rows');body.replaceChildren();
  results.forEach((r,i)=>{

@@ -26,6 +26,10 @@ python -m venv project/.venv
 
 ## First version
 
+Full-data training is being moved to a manually started GitHub Actions workflow.
+See [cloud_training.md](cloud_training.md) for reproduction and saved outputs.
+The current local model remains the pilot until the full run finishes.
+
 The pilot uses **560 real FMA-small tracks**: 400 training, 80 validation and 80 test. Each genre has 50/10/10 tracks. These are sampled with seed 42 inside the official splits. This is a smaller experiment than the proposed full 8,000-track study.
 
 Each file becomes a five-second mono segment from its middle, resampled to 22,050 Hz, then a 64-band log-mel spectrogram. A small CNN predicts one of eight genres. Normalization is fitted on training features only and saved with the model.
