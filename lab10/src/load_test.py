@@ -18,8 +18,9 @@ def main():
     runtime=ROOT/'.runtime';runtime.mkdir(exist_ok=True)
     address='http://127.0.0.1:8010'
     log=(runtime/'server.log').open('w',encoding='utf-8')
+    server_env = dict(os.environ, LAB10_LOG_DIR=str(runtime/'load-logs'))
     server=subprocess.Popen([sys.executable,'-m','uvicorn','lab10.src.service:app','--host','127.0.0.1',
-                             '--port','8010','--workers','1','--no-access-log'],cwd=REPO,stdout=log,stderr=log)
+                             '--port','8010','--workers','1','--no-access-log'],cwd=REPO,stdout=log,stderr=log,env=server_env)
     rows=[]
     try:
         for _ in range(60):

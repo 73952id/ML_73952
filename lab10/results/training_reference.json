@@ -1,0 +1,13 @@
+{
+  "source": "Fashion-MNIST official training partition; Lab 07 seed-42 split",
+  "train_partition_size": 55000,
+  "reference_images": 1000,
+  "seed": 42,
+  "feature": "mean normalized pixel value per image",
+  "normalization": "(pixel / 255 - .2860) / .3530",
+  "window_size": 100,
+  "test": "two-sided KS",
+  "alert_p_value": 0.01,
+  "reference_sha256": "a64a42bc3f476a62d5035894fda2dc052b2ba65d6423797d42b8deb26056cfca",
+  "limitations": "One brightness feature can miss changes in shapes/classes. Repeated or correlated traffic and repeated testing can cause false alerts."
+}

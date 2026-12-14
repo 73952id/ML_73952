@@ -1,4 +1,4 @@
-"""Write sections 1-5 from the saved model, tests, load results and CI runs."""
+"""Write the seven manual sections from actual tests, measurements and logs."""
 import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -18,13 +18,15 @@ def main():
     ort_rounds=pd.read_csv(ROOT.parent/'lab09/results/runtime_rounds.csv')
     ort_median=float(ort_rounds.onnxruntime.median())
     ci=json.loads((OUT/'ci_runs.json').read_text()) if (OUT/'ci_runs.json').exists() else []
+    monitoring=json.loads((OUT/'monitoring_demo.json').read_text())
+    deployment=json.loads((OUT/'project_deployment.json').read_text())
     table='| Users | Requests | Failures | p50 ms | p95 ms | p99 ms | Requests/s |\n|---|---:|---:|---:|---:|---:|---:|\n'
     for r in loads.to_dict('records'):
         table+=f"| {r['users']} | {r['requests']} | {r['failures']} | {r['p50_ms']:.1f} | {r['p95_ms']:.1f} | {r['p99_ms']:.1f} | {r['requests_per_second']:.2f} |\n"
     ci_text='GitHub execution evidence is pending the first remote run.'
     if ci:
         ci_text='\n'.join(f"- [{r['label']}]({r['html_url']}): **{r['conclusion']}**, commit `{r['head_sha'][:7]}`." for r in ci)
-    text=f'''# Lab 10: Deployment and MLOps - sections 1-5
+    text=f'''# Lab 10: Deployment and MLOps
 
 ## 1. Artifact and schemas
 
@@ -46,7 +48,7 @@ The regression test sends all 1,000 fixed official test images through TestClien
 
 ## 4. Locust load test
 
-One local uvicorn worker served actual HTTP requests. Each concurrency target ran with a 20-second duration setting, spawn rate equal to target users/s, 10-50 ms user wait time, and statistics reset after spawning. Both client and server ran on this laptop. Startup and ten HTTP warmup requests preceded collection. Percentiles use Locust's rounded response-time histograms.
+One local uvicorn worker served actual HTTP requests, with request logging and drift checks enabled. Each concurrency target ran with a 20-second duration setting, spawn rate equal to target users/s, 10-50 ms user wait time, and statistics reset after spawning. Both client and server ran on this laptop. Startup and ten HTTP warmup requests preceded collection. Percentiles use Locust's rounded response-time histograms. Load-test logs are kept in .runtime/load-logs so they do not overwrite the separate drift-demonstration evidence.
 
 {table}
 
@@ -60,7 +62,23 @@ Manual workflow_dispatch has a boolean deliberate_failure. With true, test_delib
 
 {ci_text}
 
-Sections 6-7, including drift monitoring, request logging and retraining policy, are outside this version.
+## 6. Request monitoring, drift and retraining policy
+
+Every HTTP request is written to logs/requests.jsonl with UTC time, SHA256 input hash, prediction, confidence, server latency, path, status and any drift decision. Health, invalid and unknown requests are also logged; prediction/confidence are null when no prediction exists. Successful prediction hashes use the canonical float32 input bytes; other requests hash raw bodies. Raw image arrays are not stored in these logs. A lock serializes writes inside this single process. Server latency excludes the final log write and network transport.
+
+The reference contains one normalized image-mean feature per image, sampled with seed 42 from 1,000 images inside Lab 07's 55,000-image training split. No test images contribute to the reference. Each nonoverlapping window of 100 successful predictions is compared with this fixed reference using a two-sided KS test. One feature per image avoids treating all 784 correlated pixels as independent samples. Alerts are raised at p < 0.01 and recorded in logs/alerts.jsonl as well as the request's drift field.
+
+The real API demonstration logged **{monitoring['logged_requests_this_run']} requests**: one health request, one invalid request and 200 predictions. The normal held-out window had **p={monitoring['normal_window_p']:.6g}**, no alert. Shifting the same 100 images by +0.5 normalized units, clipped to the valid upper bound, gave **p={monitoring['shifted_window_p']:.6g}**, alert={monitoring['shifted_alert']}. This is simulated brightness drift within the input schema, not actual production failure or three days of observed drift. Exact decisions are saved in results/drift_checks.csv and JSONL logs.
+
+The written policy in retraining_policy.md triggers investigation after drift persists for three consecutive calendar days or fresh labeled accuracy drops by more than five percentage points, from 87.37% to below 82.37%. Three windows are not three days. This lab writes the policy; it does not pretend a three-day scheduler ran. Retraining requires label review, separate evaluation, CI/load checks and approval, with a rollback artifact. Accuracy cannot be inferred from KS or confidence alone.
+
+Two hidden-debt sources are documented: (1) coupling among preprocessing constants, artifact paths and reference versions; (2) monitoring blind spots, correlated traffic and feedback loops from self-labeled predictions. Mean brightness can miss shape/class changes, and repeated testing can cause false alerts. Hashes/tests help but do not eliminate these risks. JSONL storage is a single-worker prototype without production log rotation or coordinated multi-process writes.
+
+## 7. Commit and deployed individual-project prototype
+
+The music project was deployed locally at **{deployment['url']}** and verified at {deployment['verified_at_utc']}. The actual page/config/prediction responses returned **{deployment['page_status']}/{deployment['config_status']}/{deployment['prediction_status']}**. An actual cached FMA test clip (ID {deployment['sample_track_id']}) was sent via HTTP; the prototype returned **{deployment['response']['suggested_genre']}**, status **{deployment['response']['status']}**. The model SHA256 and complete response are recorded in results/project_deployment.json. Startup and verification commands are in deployment.md.
+
+This is a local CPU deployment and needs its process to remain running; it is not a public cloud endpoint. The original music model's quality target is still not reached, so this milestone demonstrates working inference/review rather than a new accuracy claim. Docker is optional in the manual. The completed lab, log evidence and deployment verification are committed as the final milestone; current GitHub Actions evidence is retained above.
 '''
     (ROOT/'report.md').write_text(text,encoding='utf-8');print('Saved lab10/report.md')
 

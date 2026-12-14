@@ -1,0 +1,3 @@
+time,feature,test,reference_size,window_size,window_end_request,statistic,p_value,threshold,alert,scenario
+2026-12-14T18:37:13.764907+00:00,normalized_image_mean,two-sided KS,1000,100,100,0.082,0.551605056067169,0.01,False,normal test images
+2026-12-14T18:37:14.160273+00:00,normalized_image_mean,two-sided KS,1000,100,200,0.525,1.1070963286087418e-23,0.01,True,same images shifted +0.5 and clipped

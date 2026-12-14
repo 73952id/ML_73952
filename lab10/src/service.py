@@ -1,5 +1,8 @@
 """FastAPI ONNX service: one model session per application lifespan."""
 import json
+import hashlib
+import os
+from time import perf_counter
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -11,6 +14,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .preprocessing import validate_normalized
+from .monitoring import RequestMonitor, now
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = ROOT.parent / 'lab08/results/models/baseline.onnx'
@@ -33,6 +37,8 @@ class PredictResponse(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app):
+    reference = np.load(ROOT / 'results/training_reference.npz', allow_pickle=False)['image_means']
+    app.state.monitor = RequestMonitor(os.environ.get('LAB10_LOG_DIR', str(ROOT / 'logs')), reference)
     options = ort.SessionOptions()
     options.intra_op_num_threads = 2
     options.inter_op_num_threads = 1
@@ -49,6 +55,27 @@ async def lifespan(app):
 
 
 app = FastAPI(title='Lab 10 Fashion-MNIST inference', lifespan=lifespan)
+
+
+@app.middleware('http')
+async def log_request(request: Request, call_next):
+    start = perf_counter()
+    timestamp = now()
+    body = await request.body()
+    request.state.input_hash = hashlib.sha256(body).hexdigest()
+    status = 500
+    try:
+        response = await call_next(request)
+        status = response.status_code
+        return response
+    finally:
+        request.app.state.monitor.append('requests.jsonl', {
+            'time': timestamp, 'method': request.method, 'path': request.url.path,
+            'status': status, 'input_hash': request.state.input_hash,
+            'prediction': getattr(request.state, 'prediction', None),
+            'confidence': getattr(request.state, 'confidence', None),
+            'latency_ms': (perf_counter() - start) * 1000,
+            'drift': getattr(request.state, 'drift', None)})
 
 
 @app.exception_handler(RequestValidationError)
@@ -68,4 +95,8 @@ def predict(body: PredictRequest, request: Request):
     logits = request.app.state.model.run(None, {request.app.state.input_name: array})[0][0]
     scores = np.exp(logits - logits.max())
     probabilities = scores / scores.sum()
+    request.state.input_hash = hashlib.sha256(array.tobytes()).hexdigest()
+    request.state.prediction = int(probabilities.argmax())
+    request.state.confidence = float(probabilities.max())
+    request.state.drift = request.app.state.monitor.observe(float(array.mean()))
     return {'probabilities': probabilities.tolist()}

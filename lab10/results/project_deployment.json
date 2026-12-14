@@ -1,0 +1,33 @@
+{
+  "verified_at_utc": "2026-12-14T18:39:17.447611+00:00",
+  "deployment": "local CPU prototype",
+  "url": "http://127.0.0.1:8765",
+  "page_status": 200,
+  "config_status": 200,
+  "prediction_status": 200,
+  "sample_track_id": 13706,
+  "model_sha256": "8db286f6dda036b7d38d09b53c7bcbc16d8896bea2483c6e1500e0ea5f16948c",
+  "response": {
+    "filename": "013706.mp3",
+    "suggested_genre": "Hip-Hop",
+    "confidence": 0.45478522777557373,
+    "status": "needs_review",
+    "threshold": 1.01,
+    "scores": {
+      "Electronic": 0.2580835521221161,
+      "Experimental": 0.020231720060110092,
+      "Folk": 0.0032170661725103855,
+      "Hip-Hop": 0.45478522777557373,
+      "Instrumental": 0.009112869389355183,
+      "International": 0.12878750264644623,
+      "Pop": 0.11034199595451355,
+      "Rock": 0.015440077520906925
+    },
+    "audio_loading_ms": 30.926899999030866,
+    "spectrogram_ms": 39.02489999018144,
+    "forward_ms": 6.219599992618896,
+    "total_ms": 77.94010000361595
+  },
+  "reproduce": "python -m project.src.app --port 8765 from repository root",
+  "scope": "Local deployment on this computer; requires the server process to remain running."
+}

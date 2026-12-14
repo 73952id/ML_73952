@@ -1,0 +1,14 @@
+{
+  "logged_requests_this_run": 202,
+  "health_requests": 1,
+  "invalid_requests": 1,
+  "valid_predictions": 200,
+  "normal_window_p": 0.551605056067169,
+  "shifted_window_p": 1.1070963286087418e-23,
+  "shifted_alert": true,
+  "log_file": "logs/requests.jsonl",
+  "alert_file": "logs/alerts.jsonl",
+  "reference_file": "results/training_reference.npz",
+  "shift": 0.5,
+  "note": "One real simulated window, not three days of observed production drift."
+}

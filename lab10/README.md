@@ -1,6 +1,6 @@
-# Lab 10: Deployment and MLOps - sections 1-5
+# Lab 10: Deployment and MLOps
 
-Fashion-MNIST FastAPI service, preprocessing/API/accuracy tests, actual Locust load tests and GitHub Actions CI. The selected artifact is the Lab 08 FP32 ONNX teacher; previous laboratory artifacts are read-only inputs.
+Fashion-MNIST FastAPI service, preprocessing/API/accuracy/monitoring tests, actual Locust load tests, GitHub Actions CI, request logging, KS drift demonstration and a local individual-project deployment. The selected artifact is the Lab 08 FP32 ONNX teacher; previous laboratory artifacts are read-only inputs.
 
 ![Lab 10 tests](https://github.com/73952id/ML_73952/actions/workflows/lab10.yml/badge.svg?branch=main)
 
@@ -27,7 +27,7 @@ The fixed fixture contains official test IDs 0-999, stored as raw uint8 with lab
 
 | File | Purpose |
 |---|---|
-| `deployment.ipynb` | Five manual sections and executed evidence |
+| `deployment.ipynb` | Seven manual sections and executed evidence |
 | `model_config.json` | Selected artifact, input transformation, hashes and regression threshold |
 | `src/preprocessing.py` | Raw-image normalization and normalized-input validation |
 | `src/service.py` | One session per lifespan, /predict and /health |
@@ -38,4 +38,10 @@ The fixed fixture contains official test IDs 0-999, stored as raw uint8 with lab
 | `results/pytest.xml` | Local pytest result |
 | `results/ci_runs.json` | Direct links to actual passing/failing GitHub runs |
 
-Only manual sections 1-5 are implemented here. Request monitoring, drift detection and retraining-policy work belong to sections 6-7 and are outside this version.
+## Monitoring and project milestone
+
+Every request is logged to `logs/requests.jsonl`; unsuccessful requests have null prediction/confidence. Drift compares one mean-brightness feature per image in nonoverlapping windows of 100 predictions with a train-only reference. A two-sided KS p < 0.01 records an alert in `logs/alerts.jsonl`. Run `python -m lab10.src.drift_demo` to send normal and shifted images through the API and refresh `results/drift_checks.csv` and `monitoring_demo.json`. The demonstration appends to existing logs. Tests and load tests use separate temporary log directories.
+
+`retraining_policy.md` defines the three-consecutive-days or >5-percentage-point accuracy-drop trigger and two hidden-debt sources. This is a written policy, not a claim that three days were observed. Mean-brightness drift can miss other distribution changes and can be affected by correlated traffic.
+
+`deployment.md` gives the local musical-project startup and verification commands. `results/project_deployment.json` records actual HTTP verification. The local deployment needs a running process; no public host is claimed. Docker is optional. All seven manual sections are covered.
