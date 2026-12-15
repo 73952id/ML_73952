@@ -1,0 +1,73 @@
+{
+  "candidates": [
+    {
+      "variant": "fp32",
+      "mode": "center",
+      "threshold": 0.7684884667396545,
+      "accuracy": 0.56375,
+      "macro_f1": 0.5467272913369141,
+      "accepted": 240,
+      "total": 800,
+      "coverage": 0.3,
+      "accuracy_among_accepted": 0.8,
+      "target_met": false
+    },
+    {
+      "variant": "fp32",
+      "mode": "mean3",
+      "threshold": 0.6368879079818726,
+      "accuracy": 0.58625,
+      "macro_f1": 0.5643580641214561,
+      "accepted": 317,
+      "total": 800,
+      "coverage": 0.39625,
+      "accuracy_among_accepted": 0.8012618296529969,
+      "target_met": false
+    },
+    {
+      "variant": "int8",
+      "mode": "center",
+      "threshold": 0.7346596121788025,
+      "accuracy": 0.565,
+      "macro_f1": 0.5463317890597743,
+      "accepted": 261,
+      "total": 800,
+      "coverage": 0.32625,
+      "accuracy_among_accepted": 0.8007662835249042,
+      "target_met": false
+    },
+    {
+      "variant": "int8",
+      "mode": "mean3",
+      "threshold": 0.6278331279754639,
+      "accuracy": 0.58625,
+      "macro_f1": 0.567302641365018,
+      "accepted": 316,
+      "total": 800,
+      "coverage": 0.395,
+      "accuracy_among_accepted": 0.8006329113924051,
+      "target_met": false
+    }
+  ],
+  "selected": {
+    "variant": "int8",
+    "mode": "mean3",
+    "threshold": 0.6278331279754639,
+    "accuracy": 0.58625,
+    "macro_f1": 0.567302641365018,
+    "accepted": 316,
+    "total": 800,
+    "coverage": 0.395,
+    "accuracy_among_accepted": 0.8006329113924051,
+    "target_met": false
+  },
+  "best_epoch": 33,
+  "positions": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "test_used_for_selection": false,
+  "frozen_before_test_utc": "2026-12-15T10:16:54.463474+00:00",
+  "test_caveat": "Official test has already been inspected in prior experiments; it is not a fresh holdout."
+}

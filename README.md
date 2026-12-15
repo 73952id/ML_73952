@@ -14,6 +14,8 @@ Laboratory work for the Machine Learning Systems course. The labs can be opened 
 
 - [Lab 07: compression, pruning and distillation](lab07/compression.ipynb): oversized Fashion-MNIST CNN, global/layer-wise magnitude pruning, physical filter removal, dense/CSR storage and plain versus distilled students. See the [report](lab07/report.md) and [execution instructions](lab07/README.md).
 
+- [Lab 08: quantization and export](lab08/quantization.ipynb): manual 8/4/2-bit error analysis, dynamic/static INT8 quantization, ONNX validation and deployment comparison (sections 1-5). See the [report](lab08/report.md) and [execution instructions](lab08/README.md).
+
 Reports: [Lab 01](lab01/report.md), [Lab 02](lab02/report.md), [Lab 03](lab03/report.md).
 
 ## Lab 04: data pipeline and quality

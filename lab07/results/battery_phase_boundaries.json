@@ -1,0 +1,72 @@
+[
+  {
+    "variant": "idle_before",
+    "round": 0,
+    "start": 1795532655.530043,
+    "end": 1795532670.531135,
+    "images": 0
+  },
+  {
+    "variant": "structured_50",
+    "round": 1,
+    "start": 1795532673.5326254,
+    "end": 1795532693.5401692,
+    "images": 212992
+  },
+  {
+    "variant": "global_75",
+    "round": 1,
+    "start": 1795532699.5492353,
+    "end": 1795532719.5510254,
+    "images": 110976
+  },
+  {
+    "variant": "student_distilled",
+    "round": 1,
+    "start": 1795532725.5592058,
+    "end": 1795532745.5627866,
+    "images": 138624
+  },
+  {
+    "variant": "teacher",
+    "round": 1,
+    "start": 1795532751.5624006,
+    "end": 1795532771.580437,
+    "images": 110336
+  },
+  {
+    "variant": "student_distilled",
+    "round": 2,
+    "start": 1795532777.589836,
+    "end": 1795532797.6079235,
+    "images": 139904
+  },
+  {
+    "variant": "structured_50",
+    "round": 2,
+    "start": 1795532803.6189907,
+    "end": 1795532823.6364183,
+    "images": 161792
+  },
+  {
+    "variant": "teacher",
+    "round": 2,
+    "start": 1795532829.6397054,
+    "end": 1795532849.641718,
+    "images": 110464
+  },
+  {
+    "variant": "global_75",
+    "round": 2,
+    "start": 1795532855.6536248,
+    "end": 1795532875.6738117,
+    "images": 112768
+  },
+  {
+    "variant": "idle_after",
+    "round": 0,
+    "start": 1795532878.6750457,
+    "end": 1795532893.6757283,
+    "images": 0
+  }
+]

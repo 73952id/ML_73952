@@ -5,7 +5,7 @@ from time import perf_counter
 
 import torch
 
-from .audio import ROOT, prepare
+from .audio import ROOT, prepare, load_segment, spectrogram
 
 
 class Predictor:
@@ -29,10 +29,21 @@ class Predictor:
 
     def predict(self, path):
         start = perf_counter()
-        feature, timing = prepare(path)
+        if self.config.get('aggregation') == 'mean3':
+            decode_ms = 0.; mel_ms = 0.; features = []
+            for position in self.config['positions']:
+                tick = perf_counter(); signal = load_segment(path, position)
+                decoded = perf_counter(); features.append(spectrogram(signal))
+                decode_ms += 1000 * (decoded - tick)
+                mel_ms += 1000 * (perf_counter() - decoded)
+            batch = torch.stack(features)
+            timing = {'audio_loading_ms': decode_ms, 'spectrogram_ms': mel_ms}
+        else:
+            feature, timing = prepare(path)
+            batch = feature.unsqueeze(0)
         forward_start = perf_counter()
         with torch.inference_mode():
-            probabilities = self.model(feature.unsqueeze(0)).softmax(1)[0]
+            probabilities = self.model(batch).softmax(1).mean(0)
         timing['forward_ms'] = 1000 * (perf_counter() - forward_start)
         confidence, index = probabilities.max(0)
         value = float(confidence)

@@ -1,0 +1,66 @@
+{
+  "measured_at_utc": "2026-11-24T15:08:15.721306+00:00",
+  "manual_item": "Lab 7, item 5: data/model/compute/energy comparison",
+  "scope": "whole-laptop battery discharge; not CPU-only or process-isolated energy",
+  "source": "Windows.Devices.Power.Battery.GetReport().ChargeRateInMilliwatts",
+  "method": "Trapezoidal integration of battery-reported discharge watts over elapsed seconds",
+  "maximum_observed_sampling_gap_seconds": 1.191999912261963,
+  "protocol": {
+    "device": "cpu",
+    "threads": 2,
+    "batch_size": 128,
+    "rounds": 2,
+    "phase_seconds": 20,
+    "warmup_seconds": 3,
+    "sampling_interval_seconds": 1,
+    "input": "same first 128 official Fashion-MNIST test images; repeated throughput workload",
+    "order_seed": 42,
+    "weights_sha256": {
+      "teacher": "e33cc61f80367cae9d629ea5081d4c3778dde8e108172dabfd9139cd817efd17",
+      "global_75": "797afca286e49837fc7d2e1c052446d570f390bf85e8585f737a123f7f5e91a9",
+      "structured_50": "6e7539852e002922e44ecc3b2a45d1c1d255db80db58807842d664c872a1f081",
+      "student_distilled": "196363e3bc5b230ff9a7c73ee4ccd056d83e3a868b0f3f073bd086797bb9f22d"
+    }
+  },
+  "limitations": [
+    "Battery telemetry has unknown accuracy, smoothing and update latency.",
+    "Screen, browser, other processes and monitoring overhead are included.",
+    "Two short rounds are exploratory; no causal claim about model-only energy savings.",
+    "No idle-power subtraction: all reported Joules are gross whole-laptop estimates.",
+    "Idle references do not mean all other software on the laptop was stopped."
+  ],
+  "idle_reference_w": {
+    "idle_before": 7.362750431923411,
+    "idle_after": 8.034
+  },
+  "results": [
+    {
+      "variant": "teacher",
+      "median_battery_j_per_image": 0.001981556396654054,
+      "min_battery_j_per_image": 0.00196825910988127,
+      "max_battery_j_per_image": 0.001994853683426838,
+      "mean_battery_w": 10.932787795426393
+    },
+    {
+      "variant": "global_75",
+      "median_battery_j_per_image": 0.0012267356664404298,
+      "min_battery_j_per_image": 0.0010271608408673686,
+      "max_battery_j_per_image": 0.001426310492013491,
+      "mean_battery_w": 6.866499999999999
+    },
+    {
+      "variant": "structured_50",
+      "median_battery_j_per_image": 0.0009537767919672109,
+      "min_battery_j_per_image": 0.000535339318514721,
+      "max_battery_j_per_image": 0.0013722142654197008,
+      "mean_battery_w": 8.395
+    },
+    {
+      "variant": "student_distilled",
+      "median_battery_j_per_image": 0.001494448127464146,
+      "min_battery_j_per_image": 0.00142008469861245,
+      "max_battery_j_per_image": 0.001568811556315842,
+      "mean_battery_w": 10.402681926576392
+    }
+  ]
+}

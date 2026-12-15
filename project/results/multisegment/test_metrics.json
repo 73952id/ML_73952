@@ -1,0 +1,10 @@
+{
+  "accuracy": 0.50875,
+  "macro_f1": 0.4952844359513402,
+  "accepted": 235,
+  "total": 800,
+  "coverage": 0.29375,
+  "accuracy_among_accepted": 0.7531914893617021,
+  "target_met": false,
+  "note": "No production replacement until local deployment measurements and review."
+}

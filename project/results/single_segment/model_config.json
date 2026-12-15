@@ -1,0 +1,34 @@
+{
+  "genres": [
+    "Electronic",
+    "Experimental",
+    "Folk",
+    "Hip-Hop",
+    "Instrumental",
+    "International",
+    "Pop",
+    "Rock"
+  ],
+  "threshold": 0.7582593560218811,
+  "seed": 42,
+  "threads": 2,
+  "artifact": "results/models/int8.pt",
+  "selected_variant": "int8",
+  "backend": "fbgemm",
+  "training_scope": "Full FMA-small: 7994 usable tracks in official splits",
+  "segment_seconds": 5,
+  "segment_position": "center",
+  "best_epoch": 19,
+  "variants": {
+    "fp32": {
+      "artifact": "results/models/fp32.pt",
+      "threshold": 0.7650895118713379,
+      "dtype": "fp32"
+    },
+    "int8": {
+      "artifact": "results/models/int8.pt",
+      "threshold": 0.7582593560218811,
+      "dtype": "int8"
+    }
+  }
+}

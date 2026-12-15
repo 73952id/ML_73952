@@ -1,0 +1,22 @@
+{
+  "fingerprint": "72d7143b5552acca6af4153dcb0e155d307a9ef1da691266fe0877883ee115d2",
+  "features": "data/full_features_72d7143b5552.npy",
+  "status": "data/full_features_72d7143b5552_status.npy",
+  "shape": [
+    8000,
+    1,
+    64,
+    216
+  ],
+  "dtype": "float32",
+  "requested_tracks": 8000,
+  "usable_tracks": 7994,
+  "excluded_tracks": 6,
+  "split_sizes": {
+    "training": 6394,
+    "test": 800,
+    "validation": 800
+  },
+  "cache_key": "full manifest bytes and audio preprocessing source SHA256",
+  "segment": "middle five seconds, unchanged from pilot"
+}

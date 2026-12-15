@@ -1,0 +1,20 @@
+{
+  "platform": "Windows-10-10.0.26300-SP0",
+  "threads": 2,
+  "input": "eight saved validation spectrograms",
+  "includes_preprocessing": false,
+  "measurements": [
+    {
+      "variant": "fp32",
+      "forward_p50_ms": 5.768749993876554,
+      "forward_p95_ms": 7.142320013372227,
+      "repeats": 600
+    },
+    {
+      "variant": "int8",
+      "forward_p50_ms": 3.7940000038361177,
+      "forward_p95_ms": 4.8456449891091316,
+      "repeats": 600
+    }
+  ]
+}

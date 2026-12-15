@@ -31,6 +31,7 @@ lab07/
 - `src/models.py`: CNN, exact-count magnitude masks and physical filter removal.
 - `src/experiment.py`: training, validation, storage round-trip checks, latency and efficiency tables.
 - `src/latency.py`: post-training latency rounds in shuffled model order.
+- `src/energy.py`: separate whole-laptop battery-energy follow-up for four saved models; no retraining.
 - `src/report.py`: builds the report from recorded measurements.
 - `src/run_notebook.py`: executes the same notebook and saves its real outputs, including figures.
 
@@ -45,9 +46,21 @@ lab07/
 | `efficiency_pillars.csv` | Consolidated data/model/compute/energy-related comparison |
 | `latency_repetitions.csv` | Three post-training latency rounds in shuffled model order; final latency is their median |
 | `initial_measurements.csv` | Original per-variant measurements before the interleaved timing check |
+| `battery_power_samples.csv` | Raw Windows battery discharge telemetry with timestamps |
+| `battery_energy_runs.csv` | Integrated whole-laptop energy estimates per follow-up phase |
+| `battery_energy_summary.json` | Battery-energy protocol, limitations and two-round summaries |
 | `config.json` | Experiment settings, preprocessing and source hash |
 | `versions.json` | Runtime and hardware/thread metadata |
 | `models/*.pt` | Dense checkpoints with architecture and state dictionary |
 | `models/*_csr.npz` | Lossless uncompressed CSR arrays and architecture metadata |
 
-The global and layer-wise 0% cases use one identical three-epoch control; the alias and original artifact paths are recorded. Sparse archives are storage representations, not a sparse inference backend. Timed inference always uses dense PyTorch kernels. Final latency uses three post-training rounds in shuffled order. Hardware energy is unavailable: CPU time is recorded as an activity proxy and is not converted into Joules. Training times include per-epoch validation. The runner also regenerates report.md from saved measurements.
+The global and layer-wise 0% cases use one identical three-epoch control; the alias and original artifact paths are recorded. Sparse archives are storage representations, not a sparse inference backend. Timed inference always uses dense PyTorch kernels. Final latency uses three post-training rounds in shuffled order. The original experiment recorded CPU time, not Joules. A separate follow-up estimates whole-laptop battery energy for the teacher, global 75%, structured 50% and distilled student; it is not CPU-only or process-isolated energy. Training times include per-epoch validation. The runner also regenerates report.md from saved measurements.
+
+From the repository root, run the follow-up using the environment with the lab requirements:
+
+```powershell
+python -m lab07.src.energy
+python -m lab07.src.report
+```
+
+The battery follow-up requires Windows and a battery reporting discharge power in milliwatts; keep the laptop unplugged throughout the roughly four-minute run. It changes no model weights. Raw readings include background activity and have unknown sensor accuracy, so small differences do not prove model-only energy savings.

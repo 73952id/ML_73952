@@ -1,0 +1,7 @@
+track_id,genre,split,artist_id,path,cache_index,reason
+99134,Electronic,training,18011,data/audio/099134.mp3,1241,Error opening '/home/runner/work/ML_73952/ML_73952/project/data/audio/099134.mp3': File does not exist or is not a regular file (possibly a pipe?).
+133297,Experimental,training,21774,data/audio/133297.mp3,2342,Error opening '/home/runner/work/ML_73952/ML_73952/project/data/audio/133297.mp3': File does not exist or is not a regular file (possibly a pipe?).
+98565,Hip-Hop,training,15196,data/audio/098565.mp3,3669,Unspecified internal error.
+98567,Hip-Hop,training,15196,data/audio/098567.mp3,3670,Unspecified internal error.
+98569,Hip-Hop,training,15196,data/audio/098569.mp3,3671,Unspecified internal error.
+108925,Rock,training,18943,data/audio/108925.mp3,6853,Error opening '/home/runner/work/ML_73952/ML_73952/project/data/audio/108925.mp3': File does not exist or is not a regular file (possibly a pipe?).

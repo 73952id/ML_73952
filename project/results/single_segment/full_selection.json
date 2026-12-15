@@ -1,0 +1,41 @@
+{
+  "best_epoch": 19,
+  "validation": {
+    "fp32": {
+      "accuracy": 0.56,
+      "macro_f1": 0.5373934964100986,
+      "threshold": 0.7650895118713379,
+      "selective": {
+        "accepted": 255,
+        "total": 800,
+        "coverage": 0.31875,
+        "accuracy_among_accepted": 0.8,
+        "target_met": false
+      },
+      "forward_p50_ms": 1.347601,
+      "forward_p95_ms": 1.42172355,
+      "artifact": "results/models/fp32.pt",
+      "model_bytes": 720256
+    },
+    "int8": {
+      "accuracy": 0.555,
+      "macro_f1": 0.5316051464940402,
+      "threshold": 0.7582593560218811,
+      "selective": {
+        "accepted": 260,
+        "total": 800,
+        "coverage": 0.325,
+        "accuracy_among_accepted": 0.8,
+        "target_met": false
+      },
+      "forward_p50_ms": 0.6974145,
+      "forward_p95_ms": 0.73838295,
+      "artifact": "results/models/int8.pt",
+      "model_bytes": 204584
+    }
+  },
+  "selected_variant": "int8",
+  "policy": "Prefer INT8 if validation macro-F1 drop <=.02, p95 <=50ms, size <=5MB; preserve a selective target met by FP32.",
+  "test_used_for_selection": false,
+  "frozen_before_test_utc": "2026-12-14T23:00:11.967911+00:00"
+}

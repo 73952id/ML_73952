@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "epochs": 40,
+  "early_stop_patience": 10,
+  "batch_size": 32,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "threads": 2,
+  "normalization": "per mel-band mean/std on training only",
+  "augmentation": "normalized-zero frequency mask width 0..8 and time mask width 0..24 per training image",
+  "scheduler": "ReduceLROnPlateau validation macro-F1, factor .5, patience 3",
+  "cache_fingerprint": "72d7143b5552acca6af4153dcb0e155d307a9ef1da691266fe0877883ee115d2",
+  "model_source_sha256": "5e795fcc0cd2d9685fb7fd8ebf50fb73742c27e2559fce9a06b22c8056aa01cd"
+}

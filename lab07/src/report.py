@@ -1,11 +1,35 @@
 """Build the Lab 07 report from saved results."""
 from pathlib import Path
+import json
 import pandas as pd
 
 
 def build_report(root):
     root = Path(root)
     table = pd.read_csv(root/'results'/'measurements.csv')
+    battery_path = root/'results'/'battery_energy_summary.json'
+    battery = json.loads(battery_path.read_text(encoding='utf-8')) if battery_path.exists() else None
+    battery_values = {r['variant']: r['median_battery_j_per_image'] for r in battery['results']} if battery else {}
+    energy_description = ('The original run recorded CPU time only. A follow-up estimates whole-laptop battery energy '
+                          'for four saved models; see the separate battery column and protocol below.' if battery else
+                          'CPU time as a rough activity indicator. I could not measure energy in Joules. '
+                          'CPU time is not an energy reading and cannot prove energy savings.')
+    energy_followup = ''
+    if battery:
+        idle = battery['idle_reference_w']
+        energy_followup = f'''
+### Follow-up: battery energy estimate
+
+I used Windows.Devices.Power.Battery.GetReport().ChargeRateInMilliwatts while the laptop was unplugged. I integrated the reported discharge power over time to estimate energy in Joules. This measures the **whole laptop**, including the display, background applications and monitoring overhead, not the CPU or model in isolation.
+
+The same first 128 Fashion-MNIST test images were repeated as a throughput workload on CPU with two PyTorch threads. Four saved models ran in shuffled order for two rounds. Each phase had three seconds of warm-up and about 20 seconds of measurement; battery telemetry was sampled about once per second. The battery column reports median gross battery energy per processed image, converted to mJ. These are exploratory follow-up results and are not paired with the original batch-one latency timings.
+
+Idle references were {idle['idle_before']:.2f} W before and {idle['idle_after']:.2f} W after the workload. I did not subtract idle power. Battery sensors can have smoothing, reporting delay and unknown accuracy. Two short rounds cannot establish model-only energy savings. Dashes mean that a variant was not included in this follow-up, not zero consumption.
+
+Raw telemetry is in `battery_power_samples.csv`, individual phases in `battery_energy_runs.csv`, and the protocol and summary in `battery_energy_summary.json`. Reproduce while running on battery with `python -m lab07.src.energy` from the repository root. No model weights are changed.
+
+Sensor units: https://learn.microsoft.com/en-us/uwp/api/windows.devices.power.batteryreport.chargerateinmilliwatts
+'''
 
     def get(name):
         return table.loc[table.variant == name].iloc[0]
@@ -87,21 +111,25 @@ The table brings together the four efficiency pillars:
 - **Data:** every model used the same 55,000 training and 10,000 test images, plus 5,000 validation images.
 - **Model:** parameter count, nonzero weights and saved file sizes.
 - **Compute:** FLOPs and measured prediction time.
-- **Energy:** CPU time as a rough activity indicator. I could not measure energy in Joules. CPU time is not an energy reading and cannot prove energy savings.
+- **Energy:** {energy_description}
 
 MB means 1,000,000 bytes. FLOPs count multiplication and addition separately and exclude biases, activations and pooling. Zero weights do not reduce the dense FLOP count. CPU time includes work across threads and can be higher than elapsed time.
 
-| Model | Train/test images | Accuracy % | Parameters | Nonzero weights | Dense MB | CSR MB | MFLOPs | Time/image ms | CPU ms/image* |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Model | Train/test images | Accuracy % | Parameters | Nonzero weights | Dense MB | CSR MB | MFLOPs | Time/image ms | CPU ms/image* | Battery mJ/image† |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 '''
     for _, row in table.iterrows():
+        battery_cell = f'{1000*battery_values[row.variant]:.3f}' if row.variant in battery_values else '-'
         text += (f'| {label(row.variant)} | 55000/10000 | {100*row.test_accuracy:.2f} '
                  f'| {int(row.parameters):,} | {int(row.nonzero_weights):,} '
                  f'| {row.dense_bytes/1e6:.3f} | {row.csr_bytes/1e6:.3f} '
                  f'| {row.dense_matmul_flops/1e6:.3f} | {row.batch1_median_ms:.4f} '
-                 f'| {row.inference_cpu_ms_per_image:.4f} |\n')
+                 f'| {row.inference_cpu_ms_per_image:.4f} | {battery_cell} |\n')
     text += f'''
 *CPU time is only an activity indicator, not measured energy. The two 0% pruning rows share one control run. Training times in the result files include validation; pruning times cover the three extra epochs only.
+
+†Battery values are separate whole-laptop estimates, not process-isolated energy. They use batch 128; the time/image column uses batch 1.
+{energy_followup}
 
 ### Conclusion
 
@@ -109,7 +137,7 @@ The highest accuracy was **{100*best.test_accuracy:.2f}%**, from **{label(best.v
 
 The student used about **{teacher.parameters/plain.parameters:.1f} times fewer parameters** than the teacher. Distillation gave it a small accuracy improvement of **{100*(distilled.test_accuracy-plain.test_accuracy):.2f} percentage points**. Removing filters and using a smaller network reduced the actual dense computation, while prediction times still needed careful measurement.
 
-These are single-seed results. Timing variation was large enough that small speed differences are not reliable. Energy savings cannot be confirmed without power measurements.
+These are single-seed results. Timing variation was large enough that small speed differences are not reliable. The battery follow-up, when present, estimates whole-laptop consumption; it does not establish CPU-only or process-isolated energy savings.
 
 ## Sources
 

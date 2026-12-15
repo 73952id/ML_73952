@@ -1,0 +1,21 @@
+{
+  "completed_utc": "2026-12-14T23:00:26.147825+00:00",
+  "selected_variant": "int8",
+  "training_contract": {
+    "seed": 42,
+    "epochs": 40,
+    "early_stop_patience": 10,
+    "batch_size": 32,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "threads": 2,
+    "normalization": "per mel-band mean/std on training only",
+    "augmentation": "normalized-zero frequency mask width 0..8 and time mask width 0..24 per training image",
+    "scheduler": "ReduceLROnPlateau validation macro-F1, factor .5, patience 3",
+    "cache_fingerprint": "72d7143b5552acca6af4153dcb0e155d307a9ef1da691266fe0877883ee115d2",
+    "model_source_sha256": "5e795fcc0cd2d9685fb7fd8ebf50fb73742c27e2559fce9a06b22c8056aa01cd"
+  },
+  "source_sha256": "daaa85c500bc5f4666b043fbc990b5b374664146ae17072e841fa63855c5ba3f",
+  "model_sha256": "7b2e1f4ee939b87c405e5e150371f00350073aeb3302a5904d4ec0a2d4f483a9"
+}
