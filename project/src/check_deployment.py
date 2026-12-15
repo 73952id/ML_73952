@@ -20,7 +20,7 @@ def main():
     configuration.raise_for_status()
     genres = configuration.json()['genres']
     manifest = pd.read_csv(PROJECT/'results/manifest.csv')
-    sample = manifest.loc[manifest.split == 'test'].iloc[0]
+    sample = next(row for row in manifest.loc[manifest.split == 'test'].itertuples() if (PROJECT / row.path).exists())
     audio = PROJECT/sample.path
     result = requests.post(base+'/predict?filename='+quote(audio.name), data=audio.read_bytes(),
                            headers={'Content-Type':'application/octet-stream'}, timeout=30)

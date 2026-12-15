@@ -26,5 +26,6 @@ eight validation spectrograms for repeating FP32/INT8 measurements on the local
 CPU without downloading the full audio dataset. Local measurements must be
 reported separately before claiming the local 50 ms target.
 
-The local app keeps using the pilot until completed full-model results are
-installed. Original pilot results are archived in `results/pilot`.
+The local app now uses the completed full-data INT8 model. Original pilot results are archived in `results/pilot`.
+
+The separate manual **Music project multi-segment experiment** workflow trains with three positions (10%, 50%, 90% of the available five-second start range). It compares center-only prediction and the mean of three probability vectors using validation. Its outputs stay in `results/multisegment`; it does not replace the local production model. The official test was inspected previously, so repeated results are not a fresh holdout.

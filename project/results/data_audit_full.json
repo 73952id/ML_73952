@@ -1,0 +1,27 @@
+{
+  "source": "https://os.unil.cloud.switch.ch/fma/",
+  "seed": 42,
+  "total_tracks": 8000,
+  "track_ids_unique": true,
+  "genres": [
+    "Electronic",
+    "Experimental",
+    "Folk",
+    "Hip-Hop",
+    "Instrumental",
+    "International",
+    "Pop",
+    "Rock"
+  ],
+  "split_counts": {
+    "training": 6400,
+    "test": 800,
+    "validation": 800
+  },
+  "artist_overlap_between_splits": 0,
+  "original_split_preserved": true,
+  "audio_integrity": "ZIP member size and CRC checked during download",
+  "scope": "full FMA-small",
+  "manifest": "manifest_full.csv",
+  "download_workers": 16
+}

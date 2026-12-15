@@ -1,0 +1,71 @@
+{
+  "scope": "Full FMA-small, all decodable tracks in the official split",
+  "requested_tracks": 8000,
+  "usable_tracks": 7994,
+  "seed": 42,
+  "split_sizes": {
+    "training": 6394,
+    "validation": 800,
+    "test": 800
+  },
+  "accuracy": 0.48,
+  "macro_f1": 0.46937056800161475,
+  "threshold": 0.7582593560218811,
+  "variant": "int8",
+  "validation_quality": {
+    "accuracy": 0.555,
+    "macro_f1": 0.5316051464940402
+  },
+  "validation_selective": {
+    "accepted": 260,
+    "total": 800,
+    "coverage": 0.325,
+    "accuracy_among_accepted": 0.8,
+    "target_met": false
+  },
+  "test_selective": {
+    "accepted": 194,
+    "total": 800,
+    "coverage": 0.2425,
+    "accuracy_among_accepted": 0.7268041237113402,
+    "target_met": false
+  },
+  "model_bytes": 204584,
+  "forward_p50_ms": 0.6974145,
+  "forward_p95_ms": 0.73838295,
+  "model_size_limit_met": true,
+  "latency_limit_met": true,
+  "training_seconds": 600.7338768570003,
+  "best_epoch": 19,
+  "pilot_test_overlap": 80,
+  "test_rows_not_in_pilot": {
+    "rows": 720,
+    "accuracy": 0.475,
+    "macro_f1": 0.4624723387901478,
+    "selective": {
+      "accepted": 175,
+      "total": 720,
+      "coverage": 0.24305555555555555,
+      "accuracy_among_accepted": 0.7314285714285714,
+      "target_met": false
+    }
+  },
+  "latency_protocol": {
+    "device": "CPU",
+    "batch_size": 1,
+    "threads": 2,
+    "warmup_per_round": 20,
+    "repeats_per_round": 200,
+    "rounds": 3,
+    "input": [
+      1,
+      1,
+      64,
+      216
+    ],
+    "includes_preprocessing": false
+  },
+  "python": "3.11.18",
+  "torch": "2.3.1+cpu",
+  "processor": ""
+}

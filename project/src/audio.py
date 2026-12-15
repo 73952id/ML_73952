@@ -38,12 +38,12 @@ MEL_FILTER = mel_filter()
 WINDOW = torch.hann_window(N_FFT)
 
 
-def load_segment(path):
+def load_segment(path, position=0.5):
     # Use the middle five seconds consistently in training and prediction.
     with sf.SoundFile(str(path)) as audio:
         sample_rate = audio.samplerate
         frames = SECONDS * sample_rate
-        audio.seek(max(0, (len(audio) - frames) // 2))
+        audio.seek(max(0, int((len(audio) - frames) * position)))
         signal = audio.read(frames, dtype='float32', always_2d=True).mean(axis=1)
     if len(signal) == 0 or not np.isfinite(signal).all():
         raise ValueError('The file has no valid audio samples.')

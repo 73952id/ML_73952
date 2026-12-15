@@ -9,11 +9,26 @@
     "Pop",
     "Rock"
   ],
-  "threshold": 1.01,
+  "threshold": 0.7582593560218811,
   "seed": 42,
-  "training_scope": "FMA-small pilot: 50 train, 10 validation, 10 test per genre",
+  "threads": 2,
+  "artifact": "results/models/int8.pt",
+  "selected_variant": "int8",
+  "backend": "fbgemm",
+  "training_scope": "Full FMA-small: 7994 usable tracks in official splits",
   "segment_seconds": 5,
   "segment_position": "center",
-  "threads": 2,
-  "best_epoch": 20
+  "best_epoch": 19,
+  "variants": {
+    "fp32": {
+      "artifact": "results/models/fp32.pt",
+      "threshold": 0.7650895118713379,
+      "dtype": "fp32"
+    },
+    "int8": {
+      "artifact": "results/models/int8.pt",
+      "threshold": 0.7582593560218811,
+      "dtype": "int8"
+    }
+  }
 }

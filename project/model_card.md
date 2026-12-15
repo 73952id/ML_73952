@@ -1,13 +1,13 @@
 # Model card
 
-**Purpose:** suggest one of eight music genres and mark uncertain predictions for human review. Author: Mariia Liutenko, 73952.
+Mariia Liutenko, 73952. Local eight-genre music classifier.
 
-**Architecture:** three convolution blocks (16, 32 and 64 channels), BatchNorm, ReLU, two max pools, global average pooling and an eight-class linear classifier. There are 24,040 trainable parameters. Train-only input normalization is stored in model buffers. The deployed artifact is a CPU TorchScript model.
+The deployed model is static INT8, selected using validation before test evaluation. The CNN has 24/48/64 convolution channels, BatchNorm, ReLU, pooling, a 4x4 adaptive pool, and a 128-unit hidden classifier. Training-only per-band normalization is saved in the model. See src/model.py and results/training_config.json for the exact architecture and training settings.
 
-**Training:** 400 FMA-small pilot tracks, one middle five-second segment per track, Adam with learning rate 0.001, batch size 32, cross-entropy, 20 epochs and seed 42. The checkpoint is selected by macro-F1 on 80 validation tracks. Evaluation uses 80 separate test tracks.
+Full FMA-small provides 6,394 decodable training tracks, 800 validation tracks and 800 test tracks. Adam, cross-entropy, masking augmentation, validation macro-F1 checkpoint selection and early stopping are used. Static INT8 calibration uses training examples only. Threshold and FP32/INT8 selection are frozen before test evaluation in results/full_selection.json.
 
-**Decision rule:** softmax gives genre scores; the largest score selects the suggested genre. A validation-selected threshold controls automatic tagging. The selected threshold maximizes coverage among thresholds reaching at least 80% accepted validation accuracy with at least five accepted examples. If none exists, the threshold is set above 1, disabling automatic tagging. Test results determine whether the actual proposal target of at least 80% accepted accuracy and 50% coverage was reached.
+Test accuracy: 48%; macro-F1: 0.4694. Automatic tagging covers 24.25% of test tracks with 72.68% accepted accuracy. The proposed 80% accuracy at 50% coverage target is NOT met. Confidence scores can be wrong and are not calibrated probabilities. Genres outside the eight dataset classes are unsupported.
 
-**Measurements:** `results/metrics.json` reports accuracy, macro-F1, accepted-tag accuracy and coverage, serialized bytes, warm CPU forward p50/p95 and total pipeline p95. The forward timing uses batch size one, two threads, 20 warm-ups and 200 measured calls on the saved, reloaded model. `results/timings.csv` separates preprocessing from inference.
+INT8 artifact: 204,584 bytes; FP32: 720,256 bytes. Local warm CPU prediction p95: INT8 4.85 ms, FP32 7.14 ms, two threads, batch one, 600 calls each. This excludes audio decoding and spectrogram preparation. See results/local_latency.json; runner measurements remain separately in comparison.csv.
 
-**Limits:** this is a pilot, not a full FMA-small result. Genre boundaries are subjective. A high score can still be wrong, especially for music outside the eight supported classes. Scores are not calibrated correctness probabilities. CSV tags are suggestions; the app does not edit original audio metadata. Full-data training and INT8 optimization remain future work.
+The full test includes tracks previously inspected in the pilot. Results identify these and report the remaining test subset separately. The previous pilot is archived in results/pilot.
