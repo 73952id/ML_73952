@@ -38,3 +38,7 @@ The full experiment finished successfully in [GitHub Actions](https://github.com
 7,994 clips were usable; six decode failures are recorded. Test accuracy is 48%, macro-F1 0.4694. Automatic tags have 72.68% accuracy at 24.25% coverage: the proposed quality/coverage target is not yet met. The model is 205 KB and local warm forward p95 is 4.85 ms, excluding preprocessing.
 
 `results/comparison.csv` compares FP32 and INT8 on the runner; `results/local_latency.json` measures this laptop. `results/pilot` preserves the old experiment. `baseline.ipynb` displays the completed experiment and saved evidence. Full raw audio stays off the laptop; eight validation spectrograms are saved for local speed checks.
+
+## Robustness audit (Lab 11)
+
+See [hardening.md](hardening.md) for measured audio corruptions, per-genre slices and a validation-selected loudness mitigation. Use `python -m project.src.predict PATH_TO_AUDIO --hardening` for the opt-in robust mode. It requires manual review; the regular app keeps its existing calibrated preprocessing.

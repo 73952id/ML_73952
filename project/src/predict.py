@@ -9,9 +9,12 @@ from .audio import ROOT, prepare, load_segment, spectrogram
 
 
 class Predictor:
-    def __init__(self, variant=None):
+    def __init__(self, variant=None, hardening=False):
         torch.set_num_threads(2)
         self.config = json.loads((ROOT / 'results' / 'model_config.json').read_text(encoding='utf-8'))
+        self.hardening = None
+        if hardening:
+            self.hardening = json.loads((ROOT / 'results/hardening/selection.json').read_text())
         if variant is not None:
             settings = self.config.get('variants', {}).get(variant)
             if settings is None:
@@ -33,6 +36,10 @@ class Predictor:
             decode_ms = 0.; mel_ms = 0.; features = []
             for position in self.config['positions']:
                 tick = perf_counter(); signal = load_segment(path, position)
+                if self.hardening and self.hardening['chosen_strategy'] == 'rms':
+                    reference = self.hardening['reference_training_rms']
+                    gain = min(10., reference / max(float(signal.square().mean().sqrt()), 1e-6))
+                    signal = (signal * gain).clamp(-1, 1)
                 decoded = perf_counter(); features.append(spectrogram(signal))
                 decode_ms += 1000 * (decoded - tick)
                 mel_ms += 1000 * (perf_counter() - decoded)
@@ -52,6 +59,11 @@ class Predictor:
                   'threshold': self.config['threshold'],
                   'scores': dict(zip(self.config['genres'], probabilities.tolist())), **timing}
         result['total_ms'] = 1000 * (perf_counter() - start)
+        if self.hardening:
+            # The original confidence threshold was calibrated without this
+            # preprocessing. Keep hardened predictions subject to review.
+            result['status'] = 'needs_review'
+            result['hardening'] = self.hardening['chosen_strategy']
         return result
 
 
@@ -59,5 +71,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('audio')
     parser.add_argument('--variant', choices=['fp32','int8'])
+    parser.add_argument('--hardening', action='store_true', help='Use validation-selected robust preprocessing; manual review required')
     args = parser.parse_args()
-    print(json.dumps(Predictor(args.variant).predict(args.audio), indent=2))
+    print(json.dumps(Predictor(args.variant, hardening=args.hardening).predict(args.audio), indent=2))

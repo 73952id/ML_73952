@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "threads": 2,
+  "image_test_rows": 10000,
+  "image_training_rows": 55000,
+  "adversarial_epochs": 2,
+  "adversarial_epsilon": 0.03,
+  "attack_epsilons": [
+    0,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+  ],
+  "clean_adversarial_loss_weights": [
+    0.5,
+    0.5
+  ],
+  "baseline_sha256": "e33cc61f80367cae9d629ea5081d4c3778dde8e108172dabfd9139cd817efd17",
+  "python": "3.11.8",
+  "source_sha256": "cf8fae27c51df070f87ba709f29d6e72c25d9e65308a61a99df1db25f17d4be9"
+}

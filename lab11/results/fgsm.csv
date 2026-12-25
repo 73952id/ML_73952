@@ -1,0 +1,11 @@
+model,epsilon,accuracy
+baseline,0.0,0.8737
+baseline,0.01,0.7801
+baseline,0.02,0.6854
+baseline,0.05,0.4457
+baseline,0.1,0.2087
+defended,0.0,0.8791
+defended,0.01,0.8345
+defended,0.02,0.7863
+defended,0.05,0.6521
+defended,0.1,0.4306

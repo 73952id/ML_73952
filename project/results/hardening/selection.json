@@ -1,0 +1,18 @@
+{
+  "worst_validation_condition": "noise",
+  "chosen_strategy": "rms",
+  "reference_training_rms": 0.17604462057352066,
+  "validation_scores": {
+    "none": 0.2125,
+    "rms": 0.2375,
+    "wiener": 0.275
+  },
+  "validation_clean": {
+    "none": 0.475,
+    "rms": 0.5125,
+    "wiener": 0.35
+  },
+  "test_used_for_selection": false,
+  "frozen_utc": "2026-12-25T15:56:04.216606+00:00",
+  "scope": "80 local pilot validation and 80 pilot test tracks; previously inspected, not a fresh holdout"
+}
