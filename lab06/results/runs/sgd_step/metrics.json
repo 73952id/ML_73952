@@ -1,0 +1,22 @@
+{
+  "run_name": "sgd_step",
+  "mlflow_run_id": "af09d65d901e4485aaf0c279e907e2e5",
+  "epochs_completed": 10,
+  "planned_epochs": 10,
+  "train_rows": 55000,
+  "validation_rows": 5000,
+  "test_rows": 10000,
+  "batch_size": 128,
+  "num_workers": 0,
+  "accumulation": 1,
+  "effective_batch": 128,
+  "optimizer": "sgd",
+  "scheduler": "step",
+  "test_loss": 0.2507961170196533,
+  "test_accuracy": 0.9138,
+  "mean_throughput": 2661.3147876080166,
+  "peak_rss_bytes": 734965760,
+  "train_seconds": 206.71966219996102,
+  "memory_scope": "main RSS sampled 50ms + worker self-reported RSS high-water snapshots every 1024 samples; includes runtime/data; shared pages may be counted multiple times",
+  "throughput_scope": "training loop including iterator startup, excluding validation/checkpoint/MLflow"
+}

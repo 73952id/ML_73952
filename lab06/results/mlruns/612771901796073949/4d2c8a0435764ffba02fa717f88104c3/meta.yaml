@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/maria/Desktop/university/ML_73952/lab06/results/mlruns/612771901796073949/4d2c8a0435764ffba02fa717f88104c3/artifacts
+end_time: 1798240898050
+entry_point_name: ''
+experiment_id: '612771901796073949'
+lifecycle_stage: active
+run_id: 4d2c8a0435764ffba02fa717f88104c3
+run_name: sgd_cosine
+run_uuid: 4d2c8a0435764ffba02fa717f88104c3
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798240684831
+status: 3
+tags: []
+user_id: maria

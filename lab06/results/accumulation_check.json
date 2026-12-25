@@ -1,0 +1,5 @@
+{
+  "test_accuracy_difference": 0.0011999999999999789,
+  "max_train_loss_difference": 0.0003587549144570823,
+  "max_val_accuracy_difference": 0.0013999999999999568
+}

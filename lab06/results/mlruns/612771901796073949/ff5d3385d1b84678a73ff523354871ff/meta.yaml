@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/maria/Desktop/university/ML_73952/lab06/results/mlruns/612771901796073949/ff5d3385d1b84678a73ff523354871ff/artifacts
+end_time: 1798239689761
+entry_point_name: ''
+experiment_id: '612771901796073949'
+lifecycle_stage: active
+run_id: ff5d3385d1b84678a73ff523354871ff
+run_name: workers_0
+run_uuid: ff5d3385d1b84678a73ff523354871ff
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798239672403
+status: 3
+tags: []
+user_id: maria

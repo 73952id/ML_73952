@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/maria/Desktop/university/ML_73952/lab06/results/mlruns/612771901796073949/61646dc5bb83426ebeb7fa2f40a786c9/artifacts
+end_time: 1798241657160
+entry_point_name: ''
+experiment_id: '612771901796073949'
+lifecycle_stage: active
+run_id: 61646dc5bb83426ebeb7fa2f40a786c9
+run_name: adam_cosine
+run_uuid: 61646dc5bb83426ebeb7fa2f40a786c9
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798241414005
+status: 3
+tags: []
+user_id: maria

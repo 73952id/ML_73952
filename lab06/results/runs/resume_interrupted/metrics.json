@@ -1,0 +1,22 @@
+{
+  "run_name": "resume_interrupted",
+  "mlflow_run_id": "16be5f2e9a1344d18c4a40be44f21b1a",
+  "epochs_completed": 5,
+  "planned_epochs": 5,
+  "train_rows": 55000,
+  "validation_rows": 5000,
+  "test_rows": 10000,
+  "batch_size": 128,
+  "num_workers": 0,
+  "accumulation": 1,
+  "effective_batch": 128,
+  "optimizer": "adam",
+  "scheduler": "step",
+  "test_loss": 0.2992173614501953,
+  "test_accuracy": 0.8928,
+  "mean_throughput": 2468.754304486846,
+  "peak_rss_bytes": 734490624,
+  "train_seconds": 111.60343590006232,
+  "memory_scope": "main RSS sampled 50ms + worker self-reported RSS high-water snapshots every 1024 samples; includes runtime/data; shared pages may be counted multiple times",
+  "throughput_scope": "training loop including iterator startup, excluding validation/checkpoint/MLflow"
+}

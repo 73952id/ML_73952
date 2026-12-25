@@ -1,0 +1,22 @@
+{
+  "run_name": "quick_demo",
+  "mlflow_run_id": "e50ed575a51f40a49bd2d79f7f8b9f8a",
+  "epochs_completed": 1,
+  "planned_epochs": 1,
+  "train_rows": 1024,
+  "validation_rows": 256,
+  "test_rows": 256,
+  "batch_size": 128,
+  "num_workers": 0,
+  "accumulation": 1,
+  "effective_batch": 128,
+  "optimizer": "adam",
+  "scheduler": "none",
+  "test_loss": 1.7627677917480469,
+  "test_accuracy": 0.54296875,
+  "mean_throughput": 902.489451935369,
+  "peak_rss_bytes": 442798080,
+  "train_seconds": 1.1346392999985255,
+  "memory_scope": "main RSS sampled 50ms + worker self-reported RSS high-water snapshots every 1024 samples; includes runtime/data; shared pages may be counted multiple times",
+  "throughput_scope": "training loop including iterator startup, excluding validation/checkpoint/MLflow"
+}

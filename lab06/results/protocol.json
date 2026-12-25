@@ -1,0 +1,12 @@
+{
+  "python": "3.11.8",
+  "device": "CPU",
+  "threads": 4,
+  "seed": 42,
+  "data_split": "same seeded official Fashion-MNIST split as Lab 03, 55000/5000/10000",
+  "dataset_cache_only": true,
+  "worker_start_method": "Windows spawn",
+  "data_representation": "pre-normalized in-memory float32 tensors",
+  "note": "single-seed fixed-budget studies, no claim of controlled clocks or isolated background load",
+  "lab03_model_source_sha256": "8cdac9c2b8e47a5135d930a3e88824f53fa7f2af4c147ef7e105ad4e1bd6ead3"
+}

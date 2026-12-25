@@ -1,0 +1,8 @@
+{
+  "interrupted_after_epoch": 3,
+  "resumed_in_new_process": true,
+  "final_epoch": 5,
+  "max_parameter_error": 0.0,
+  "max_curve_error": 0.0,
+  "same_mlflow_run_id": true
+}

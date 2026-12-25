@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/maria/Desktop/university/ML_73952/lab06/results/mlruns/612771901796073949/7ced7cb682c3407b872405c51dc118e3/artifacts
+end_time: 1798242098276
+entry_point_name: ''
+experiment_id: '612771901796073949'
+lifecycle_stage: active
+run_id: 7ced7cb682c3407b872405c51dc118e3
+run_name: accum_micro
+run_uuid: 7ced7cb682c3407b872405c51dc118e3
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798242029289
+status: 3
+tags: []
+user_id: maria

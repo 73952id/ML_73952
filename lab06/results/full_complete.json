@@ -1,0 +1,15 @@
+{
+  "completed_studies": [
+    "baseline",
+    "profile",
+    "workers",
+    "batches",
+    "schedules",
+    "accumulation",
+    "resume"
+  ],
+  "training_rows": 55000,
+  "validation_rows": 5000,
+  "test_rows": 10000,
+  "test_used_for_hyperparameter_selection": false
+}

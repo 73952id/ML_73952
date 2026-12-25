@@ -1,0 +1,2 @@
+epoch,train_loss,val_loss,val_accuracy,lr,train_seconds,throughput,peak_rss_bytes,data_loading_seconds,forward_seconds,backward_seconds,optimizer_step_seconds
+1,0.5295060544924303,0.4379323028564453,0.8484,0.001,14.968439800199121,3674.3976482618014,734715904,0.6435141006950289,6.064448099583387,7.140462301438674,1.0938640956301242

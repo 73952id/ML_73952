@@ -1,0 +1,22 @@
+{
+  "run_name": "resume_reference",
+  "mlflow_run_id": "626d28491acb4e1da5846cd2315b18a1",
+  "epochs_completed": 5,
+  "planned_epochs": 5,
+  "train_rows": 55000,
+  "validation_rows": 5000,
+  "test_rows": 10000,
+  "batch_size": 128,
+  "num_workers": 0,
+  "accumulation": 1,
+  "effective_batch": 128,
+  "optimizer": "adam",
+  "scheduler": "step",
+  "test_loss": 0.2992173614501953,
+  "test_accuracy": 0.8928,
+  "mean_throughput": 2502.896960280639,
+  "peak_rss_bytes": 734568448,
+  "train_seconds": 109.92064220015891,
+  "memory_scope": "main RSS sampled 50ms + worker self-reported RSS high-water snapshots every 1024 samples; includes runtime/data; shared pages may be counted multiple times",
+  "throughput_scope": "training loop including iterator startup, excluding validation/checkpoint/MLflow"
+}

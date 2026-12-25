@@ -1,0 +1,22 @@
+{
+  "run_name": "batch_256",
+  "mlflow_run_id": "04d06bc8dabe45958a6f4f21469dc40c",
+  "epochs_completed": 5,
+  "planned_epochs": 5,
+  "train_rows": 55000,
+  "validation_rows": 5000,
+  "test_rows": 10000,
+  "batch_size": 256,
+  "num_workers": 0,
+  "accumulation": 1,
+  "effective_batch": 256,
+  "optimizer": "adam",
+  "scheduler": "none",
+  "test_loss": 0.31317262802124024,
+  "test_accuracy": 0.8881,
+  "mean_throughput": 2668.837365392723,
+  "peak_rss_bytes": 735363072,
+  "train_seconds": 103.06920440052636,
+  "memory_scope": "main RSS sampled 50ms + worker self-reported RSS high-water snapshots every 1024 samples; includes runtime/data; shared pages may be counted multiple times",
+  "throughput_scope": "training loop including iterator startup, excluding validation/checkpoint/MLflow"
+}

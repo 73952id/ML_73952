@@ -1,0 +1,22 @@
+{
+  "run_name": "adam_cosine",
+  "mlflow_run_id": "61646dc5bb83426ebeb7fa2f40a786c9",
+  "epochs_completed": 10,
+  "planned_epochs": 10,
+  "train_rows": 55000,
+  "validation_rows": 5000,
+  "test_rows": 10000,
+  "batch_size": 128,
+  "num_workers": 0,
+  "accumulation": 1,
+  "effective_batch": 128,
+  "optimizer": "adam",
+  "scheduler": "cosine",
+  "test_loss": 0.26997349243164065,
+  "test_accuracy": 0.9021,
+  "mean_throughput": 2378.3068741343363,
+  "peak_rss_bytes": 735604736,
+  "train_seconds": 231.80874730017968,
+  "memory_scope": "main RSS sampled 50ms + worker self-reported RSS high-water snapshots every 1024 samples; includes runtime/data; shared pages may be counted multiple times",
+  "throughput_scope": "training loop including iterator startup, excluding validation/checkpoint/MLflow"
+}
