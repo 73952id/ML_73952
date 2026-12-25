@@ -76,3 +76,7 @@ The deployment assessment is preliminary because the models were not tested dire
 ## 7. Environment Note
 
 The lab manual requests `pyarrow==16.1.0`, but this conflicts with `mlflow==2.14.1`, which requires `pyarrow<16`. I used `pyarrow==15.0.2` for installation. This exception needs instructor approval.
+
+## Source layout
+
+The original notebook is retained unchanged. A standalone copy of its experiment is available in [src/experiment.py](src/experiment.py); dependency reporting is in [src/print_versions.py](src/print_versions.py). Commands are in [README.md](README.md). The script stores outputs in this laboratory’s results directory.

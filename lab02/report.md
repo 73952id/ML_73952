@@ -75,3 +75,7 @@ Run the notebook from `lab02/` so the relative output path points to this lab's 
 The original saved session's complete dependency versions were not captured inside the assignment notebook. `results/versions.txt` records a later verification environment. The timing table above comes from the original saved notebook outputs; rerunning the notebook prints new measurements.
 
 The prescribed settings were compared on the same test split; there is no separate validation split. Timings measure the development computer and can change between runs. The handwritten network design and gradient derivation are provided in [photo1](results/photo1.jpg), [photo2](results/photo2.jpg) and [photo3](results/photo3.jpg). The stored bias arrays use a leading singleton dimension, and the global seed calls specified by the manual are absent from the original notebook; these differences are documented rather than silently changing the student's code.
+
+## Source layout
+
+The original notebook is retained unchanged. A standalone copy of its experiment is available in [src/neural_network.py](src/neural_network.py); dependency reporting is in [src/print_versions.py](src/print_versions.py). Commands are in [README.md](README.md). The script stores outputs in this laboratory’s results directory.

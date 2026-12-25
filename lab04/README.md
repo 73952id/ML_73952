@@ -7,6 +7,7 @@ Reproducible Adult data preparation and Logistic Regression comparison. The note
 ```text
 lab04/
   README.md
+  report.md
   data_pipeline.ipynb
   src/
     __init__.py
@@ -17,6 +18,7 @@ lab04/
 ```
 
 - `data_pipeline.ipynb`: problem definition, ingestion, validation, preprocessing, feature comparison, label audit and reproducibility artifacts.
+- `report.md`: method, measured results, quality findings and limitations.
 - `src/transforms.py`: train-fitted imputation and clipping, plus derived features.
 - `data_card.md`: data source, license, quality, biases and privacy.
 - `model_card.md`: model configuration, evaluation and limitations.
