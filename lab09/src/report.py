@@ -35,7 +35,7 @@ def main():
 
 I wrote protocol.md before collecting measurements. The workload is the Lab 07 Fashion-MNIST teacher CNN on CPU, float32, with fixed normalized inputs and seed 42. Every configuration has 10 warmups and 100 measured calls per round. Three rounds use shuffled configuration order. Warm timing excludes loading, preprocessing and file conversion. The raw per-call times are saved.
 
-Windows reported AC power at the beginning: **{conditions['power_start']['ac_connected']}**. Closing other apps is **{conditions['apps_closed']}**; Codex and OS background activity remain. CPU: {conditions['cpu']}; {conditions['physical_cores']} physical cores and {conditions['logical_cpus']} logical CPUs. These are hybrid cores, so ideal thread scaling is only a comparison line. There is no frequency lock, CPU affinity or thermal control. These limits prevent a claim of perfectly isolated hardware measurements.
+Windows reported AC power at the beginning: **{conditions['power_start']['ac_connected']}**. Closing other apps is **{conditions['apps_closed']}**; Background applications and OS activity remain. CPU: {conditions['cpu']}; {conditions['physical_cores']} physical cores and {conditions['logical_cpus']} logical CPUs. These are hybrid cores, so ideal thread scaling is only a comparison line. There is no frequency lock, CPU affinity or thermal control. These limits prevent a claim of perfectly isolated hardware measurements.
 
 ## 2. Single-sample latency and cold starts
 

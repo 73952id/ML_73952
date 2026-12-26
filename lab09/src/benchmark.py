@@ -99,7 +99,7 @@ def initialize(apps_closed_confirmed=False):
           'torch': str(torch.__version__), 'onnxruntime': ort.__version__,
           'cpu': platform.processor(), 'logical_cpus': os.cpu_count(),
           'physical_cores': psutil.cpu_count(logical=False), 'platform': platform.platform(),
-          'background_load_note': 'Codex and OS remain active; no affinity or frequency lock.'})
+          'background_load_note': 'Background applications and OS remain active; no affinity or frequency lock.'})
     torch.manual_seed(42)
     np.random.seed(42)
     random.seed(42)

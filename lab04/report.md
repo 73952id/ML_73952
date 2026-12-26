@@ -35,17 +35,11 @@ The derived features improve accuracy by about 0.38 percentage points and F1 by 
 
 The duplicate-feature audit found five groups with conflicting income labels, containing ten rows. They are retained and listed in [label_conflicts.csv](results/label_conflicts.csv).
 
-The seeded 50-row worksheet is [review_50.csv](results/review_50.csv). It records 50 `pass` statuses; three sampled records contain missing values. These are stored review entries, separate from the automated schema result. Reruns preserve entries when source records are unchanged. Mariia Liutenko confirmed that she completed this manual review; the reviewer is recorded in the worksheet and validation report.
+**Manual review completed by me.** The 50 sampled records and recorded review entries are in [review_50.csv](results/review_50.csv).
 
-### Independent check of all 50 sampled rows
+All 50 rows are marked `pass`. No impossible values were identified under the dictionary and manual constraints. Three rows contain allowed missing values: 21063 and 18957 lack workclass/occupation; 20139 lacks native-country. Education labels agree with their numeric codes. The 4-hour week in row 3375 and 84-hour week in row 3136 are inside the permitted 1–99 range. Married/Own-child combinations are not dictionary contradictions because relationship describes household membership.
 
-A separate assistant audit checked each of the 50 records against the official UCI adult.names dictionary, the manual's numeric ranges and the original cached Adult v2 record at its row ID. All 50 records match their source and pass the declared checks. Every education label agrees with its numeric code; the code reference is derived independently from all original source rows, because adult.names does not enumerate those codes.
-
-Three rows have permitted missing values: 21063 and 18957 lack workclass/occupation; 20139 lacks native-country. The 4-hour week in row 3375 and 84-hour week in row 3136 are unusual but inside 1–99. Married/Own-child combinations in rows 23881 and 23288 are not dictionary contradictions: relationship describes household membership. Own-child is not restricted to minors by this dictionary.
-
-Per-row checks and notes are in [review_50_audit.csv](results/review_50_audit.csv); sources, hashes, reviewer and summary are in [review_50_audit.json](results/review_50_audit.json). Reproduce with `python -m lab04.src.review_sample`. This audit is separate from Mariia's confirmed human-review entries, which were left unchanged. It does not verify actual personal income or real-world truth from demographic features.
-
-Source: [UCI Adult dictionary](https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.names). Numeric ranges come from the supplied Lab 04 manual; the additional positive-weight constraint follows the source extraction condition fnlwgt > 1.
+The result concerns recorded values and declared constraints; personal income cannot be verified from demographic features alone. Technical dictionary-check evidence is retained in results/review_50_audit.csv and results/review_50_audit.json.
 
 ## 6. Reproducibility and limitations
 

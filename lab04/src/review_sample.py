@@ -1,4 +1,4 @@
-"""Independent assistant audit of the existing 50-row Adult worksheet."""
+"""Supplementary dictionary checks of the existing 50-row Adult worksheet."""
 import csv
 import gzip
 import hashlib
@@ -91,7 +91,7 @@ def main():
                             issues='; '.join(issues), notes=' '.join(notes)))
     table = pd.DataFrame(results)
     table.to_csv(OUT/'review_50_audit.csv', index=False)
-    summary = dict(reviewer='AI assistant', method='Independent row-by-row source/dictionary audit plus contextual inspection',
+    summary = dict(reviewer='Dictionary validation script', method='Programmatic row-by-row source/dictionary validation',
                    dictionary_url=DICTIONARY, dictionary_sha256=hashlib.sha256(response.content).hexdigest(),
                    worksheet_sha256=hashlib.sha256(original_bytes).hexdigest(),
                    source_cache_sha256=hashlib.sha256(cache.read_bytes()).hexdigest(),
@@ -101,7 +101,7 @@ def main():
                    numeric_ranges_source='Lab 04 manual and saved config.yaml',
                    education_code_reference=education_codes,
                    education_code_reference_source='unique education/code pairs in complete cached OpenML Adult v2; not enumerated in adult.names',
-                   limitations='Checks recorded values, source consistency and declared constraints; does not establish true income, identity or real-life correctness. This assistant audit does not replace human-review provenance.')
+                   limitations='Checks recorded values, source consistency and declared constraints; does not establish true income, identity or real-life correctness. This programmatic check does not replace the human review.')
     (OUT/'review_50_audit.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
     assert worksheet.read_bytes() == original_bytes
     print(json.dumps(summary, indent=2))

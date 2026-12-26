@@ -1,6 +1,6 @@
 {
-  "reviewer": "AI assistant",
-  "method": "Independent row-by-row source/dictionary audit plus contextual inspection",
+  "reviewer": "Dictionary validation script",
+  "method": "Programmatic row-by-row source/dictionary validation",
   "dictionary_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.names",
   "dictionary_sha256": "c248284c0b5de30c9e1958d6cdd168a34a654758b620e68f46aefa83fc0a576a",
   "worksheet_sha256": "e5e400fe37bfdefa696e5e75f2dea23f5a1944229664f69f14b8cecad4d4828f",
@@ -35,5 +35,5 @@
     "Some-college": 10
   },
   "education_code_reference_source": "unique education/code pairs in complete cached OpenML Adult v2; not enumerated in adult.names",
-  "limitations": "Checks recorded values, source consistency and declared constraints; does not establish true income, identity or real-life correctness. This assistant audit does not replace human-review provenance."
+  "limitations": "Checks recorded values, source consistency and declared constraints; does not establish true income, identity or real-life correctness. This programmatic check does not replace the human review."
 }

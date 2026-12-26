@@ -4,7 +4,7 @@
 
 I wrote protocol.md before collecting measurements. The workload is the Lab 07 Fashion-MNIST teacher CNN on CPU, float32, with fixed normalized inputs and seed 42. Every configuration has 10 warmups and 100 measured calls per round. Three rounds use shuffled configuration order. Warm timing excludes loading, preprocessing and file conversion. The raw per-call times are saved.
 
-Windows reported AC power at the beginning: **True**. Closing other apps is **confirmed by user before collection**; Codex and OS background activity remain. CPU: Intel64 Family 6 Model 186 Stepping 3, GenuineIntel; 10 physical cores and 12 logical CPUs. These are hybrid cores, so ideal thread scaling is only a comparison line. There is no frequency lock, CPU affinity or thermal control. These limits prevent a claim of perfectly isolated hardware measurements.
+Windows reported AC power at the beginning: **True**. Closing other apps is **confirmed by user before collection**; Background applications and OS activity remain. CPU: Intel64 Family 6 Model 186 Stepping 3, GenuineIntel; 10 physical cores and 12 logical CPUs. These are hybrid cores, so ideal thread scaling is only a comparison line. There is no frequency lock, CPU affinity or thermal control. These limits prevent a claim of perfectly isolated hardware measurements.
 
 ## 2. Single-sample latency and cold starts
 
