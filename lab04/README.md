@@ -48,3 +48,7 @@ One command from the repository root:
 | `config.yaml` | Configuration, library versions and data hashes |
 
 Load the saved preprocessor with `lab04/` on Python's import path so that `src.transforms` is importable.
+
+## Independent 50-row dictionary audit
+
+`python -m lab04.src.review_sample` reads the existing worksheet, fetches the official UCI dictionary, and compares each row with the original cached Adult ARFF. It writes `results/review_50_audit.csv` and `results/review_50_audit.json`, without changing human-review entries, source data, preprocessing or model metrics. The audit found 50 passing rows and three rows with allowed missingness.

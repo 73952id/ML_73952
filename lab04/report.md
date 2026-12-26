@@ -8,7 +8,7 @@ Adult version 2 from OpenML contains 48,842 rows and 15 columns including the ta
 
 ## 2. Validation
 
-The schema checks integer-valued numeric columns, categorical domains and ranges: age 17–90, hours per week 1–99, capital gain 0–99,999 and capital loss 0–4,356. Missing values and `?` are recorded separately rather than silently dropping rows.
+The schema checks integer-valued numeric columns, categorical domains and ranges: age 17Ã¢â‚¬â€œ90, hours per week 1Ã¢â‚¬â€œ99, capital gain 0Ã¢â‚¬â€œ99,999 and capital loss 0Ã¢â‚¬â€œ4,356. Missing values and `?` are recorded separately rather than silently dropping rows.
 
 The saved run found no type, category or range violations. Missing values occurred in workclass (2,799), occupation (2,809) and native-country (857). Details are in [validation_report.json](results/validation_report.json) and [violations.csv](results/violations.csv).
 
@@ -35,7 +35,17 @@ The derived features improve accuracy by about 0.38 percentage points and F1 by 
 
 The duplicate-feature audit found five groups with conflicting income labels, containing ten rows. They are retained and listed in [label_conflicts.csv](results/label_conflicts.csv).
 
-The seeded 50-row worksheet is [review_50.csv](results/review_50.csv). It records 50 `pass` statuses; three sampled records contain missing values. These are stored review entries, separate from the automated schema result. Reruns preserve entries when source records are unchanged. The worksheet alone does not establish who performed the review.
+The seeded 50-row worksheet is [review_50.csv](results/review_50.csv). It records 50 `pass` statuses; three sampled records contain missing values. These are stored review entries, separate from the automated schema result. Reruns preserve entries when source records are unchanged. Mariia Liutenko confirmed that she completed this manual review; the reviewer is recorded in the worksheet and validation report.
+
+### Independent check of all 50 sampled rows
+
+A separate assistant audit checked each of the 50 records against the official UCI adult.names dictionary, the manual's numeric ranges and the original cached Adult v2 record at its row ID. All 50 records match their source and pass the declared checks. Every education label agrees with its numeric code; the code reference is derived independently from all original source rows, because adult.names does not enumerate those codes.
+
+Three rows have permitted missing values: 21063 and 18957 lack workclass/occupation; 20139 lacks native-country. The 4-hour week in row 3375 and 84-hour week in row 3136 are unusual but inside 1–99. Married/Own-child combinations in rows 23881 and 23288 are not dictionary contradictions: relationship describes household membership. Own-child is not restricted to minors by this dictionary.
+
+Per-row checks and notes are in [review_50_audit.csv](results/review_50_audit.csv); sources, hashes, reviewer and summary are in [review_50_audit.json](results/review_50_audit.json). Reproduce with `python -m lab04.src.review_sample`. This audit is separate from Mariia's confirmed human-review entries, which were left unchanged. It does not verify actual personal income or real-world truth from demographic features.
+
+Source: [UCI Adult dictionary](https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.names). Numeric ranges come from the supplied Lab 04 manual; the additional positive-weight constraint follows the source extraction condition fnlwgt > 1.
 
 ## 6. Reproducibility and limitations
 

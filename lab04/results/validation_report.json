@@ -33,7 +33,11 @@
     "status_counts": {
       "pass": 50
     },
-    "rows_with_missing_values": 3
+    "rows_with_missing_values": 3,
+    "reviewed_by": [
+      "Mariia Liutenko"
+    ],
+    "attribution_source": "Reviewer confirmation"
   },
   "raw_unchanged": true,
   "test_rows_unchanged": true

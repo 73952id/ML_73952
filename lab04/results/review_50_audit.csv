@@ -1,0 +1,51 @@
+row_id,status,source_row_match,integer_types,dictionary_categories,manual_ranges,missing_policy,positive_source_weight,education_code_match,missing_fields,issues,notes
+7762,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+23881,pass,True,True,True,True,True,True,True,,,Own-child is a household relationship; marriage is not a dictionary contradiction. Education HS-grad matches code 9.
+30507,pass,True,True,True,True,True,True,True,,,Education Bachelors matches code 13.
+28911,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+19484,pass,True,True,True,True,True,True,True,,,Education Bachelors matches code 13.
+43031,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+28188,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+12761,pass,True,True,True,True,True,True,True,,,Education Bachelors matches code 13.
+40834,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+27875,pass,True,True,True,True,True,True,True,,,Own-child has no child-age restriction in this dictionary. Education Some-college matches code 10.
+1276,pass,True,True,True,True,True,True,True,,,Education Some-college matches code 10.
+22608,pass,True,True,True,True,True,True,True,,,Education Bachelors matches code 13.
+36230,pass,True,True,True,True,True,True,True,,,Education Some-college matches code 10.
+13398,pass,True,True,True,True,True,True,True,,,Education 11th matches code 7.
+43536,pass,True,True,True,True,True,True,True,,,Education Bachelors matches code 13.
+18627,pass,True,True,True,True,True,True,True,,,Education Assoc-voc matches code 11.
+38424,pass,True,True,True,True,True,True,True,,,Education Bachelors matches code 13.
+35505,pass,True,True,True,True,True,True,True,,,Education 5th-6th matches code 3.
+2372,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+3375,pass,True,True,True,True,True,True,True,,,4 hours/week is unusual but inside 1–99. Education Assoc-voc matches code 11.
+28331,pass,True,True,True,True,True,True,True,,,Education Bachelors matches code 13.
+46820,pass,True,True,True,True,True,True,True,,,Education Doctorate matches code 16.
+147,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+21063,pass,True,True,True,True,True,True,True,workclass; occupation,,"Allowed missing: workclass, occupation. Education Bachelors matches code 13."
+20139,pass,True,True,True,True,True,True,True,native-country,,Allowed missing: native-country. Education Bachelors matches code 13.
+23288,pass,True,True,True,True,True,True,True,,,Own-child is a household relationship; marriage is not a dictionary contradiction. Education Some-college matches code 10.
+18957,pass,True,True,True,True,True,True,True,workclass; occupation,,"Allowed missing: workclass, occupation. Education Some-college matches code 10."
+31256,pass,True,True,True,True,True,True,True,,,Education Some-college matches code 10.
+29642,pass,True,True,True,True,True,True,True,,,Education Bachelors matches code 13.
+23638,pass,True,True,True,True,True,True,True,,,Education 10th matches code 6.
+18067,pass,True,True,True,True,True,True,True,,,Education Masters matches code 14.
+879,pass,True,True,True,True,True,True,True,,,Education Bachelors matches code 13.
+7155,pass,True,True,True,True,True,True,True,,,Own-child has no child-age restriction in this dictionary. Education HS-grad matches code 9.
+43769,pass,True,True,True,True,True,True,True,,,Education 5th-6th matches code 3.
+17697,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+21167,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+3136,pass,True,True,True,True,True,True,True,,,84 hours/week is unusual but inside 1–99. Education HS-grad matches code 9.
+34254,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+17657,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+37254,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+1422,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+32507,pass,True,True,True,True,True,True,True,,,Education 11th matches code 7.
+30150,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+14172,pass,True,True,True,True,True,True,True,,,Own-child has no child-age restriction in this dictionary. Education HS-grad matches code 9.
+32273,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+48262,pass,True,True,True,True,True,True,True,,,Education HS-grad matches code 9.
+10007,pass,True,True,True,True,True,True,True,,,Education 10th matches code 6.
+47649,pass,True,True,True,True,True,True,True,,,Education Some-college matches code 10.
+43058,pass,True,True,True,True,True,True,True,,,Education Assoc-voc matches code 11.
+708,pass,True,True,True,True,True,True,True,,,Education Bachelors matches code 13.
