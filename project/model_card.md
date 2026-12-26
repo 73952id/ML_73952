@@ -1,20 +1,27 @@
-# Model card
+# Model card: current three-segment INT8 classifier
 
-## Current deployed version: three segments
+Mariia Liutenko, 73952. Educational local genre suggestions for Electronic, Experimental, Folk, Hip-Hop, Instrumental, International, Pop and Rock. Labels outside these classes are unsupported.
 
-The app averages eight-class probability vectors from three five-second segments at 10%, 50% and 90% of the available start range. The INT8 model and aggregation were chosen on validation. Threshold: 0.627833. Test accuracy: 50.875%; macro-F1: 0.4953. Automatic-tag accuracy: 75.32% at 29.375% coverage. The 80% / 50% target is not met. Test has been inspected in earlier experiments and is not a fresh holdout.
+## Active artifact and inference
 
-Local warm prediction p95 for all three ready spectrograms is 25.30 ms (600 calls, two threads), excluding decoding and spectrogram preparation. Model size: 204,584 bytes. See results/multisegment for the experiment and local_latency.json. The earlier single-segment experiment is preserved in results/single_segment; its root history/comparison files describe that earlier run.
+`results/model_config.json` points to `results/multisegment/int8.pt`. `results/genre_cnn.pt` is a byte-identical compatibility copy. The CNN has 24/48/64 convolution channels, BatchNorm, ReLU, pooling, adaptive pooling to 4x4 and a 128-unit hidden classifier. Per-mel-band normalization is stored in the model. Inference uses fbgemm on CPU, two threads.
 
+Three five-second fragments start at 10%, 50% and 90% of the available start range. For a 30-second clip, start positions are approximately 2.5, 12.5 and 22.5 seconds. Each becomes a 1x64x216 spectrogram. Eight-class softmax probabilities are averaged over the three fragments. Confidence at least 0.627833 produces auto_tag; otherwise needs_review. This does not write tags into the original audio file.
 
-Mariia Liutenko, 73952. Local eight-genre music classifier.
+## Current experiment
 
-The deployed model is static INT8, selected using validation before test evaluation. The CNN has 24/48/64 convolution channels, BatchNorm, ReLU, pooling, a 4x4 adaptive pool, and a 128-unit hidden classifier. Training-only per-band normalization is saved in the model. See src/model.py and results/training_config.json for the exact architecture and training settings.
+Implementation: src/multisegment.py. Data: 6,394 usable training, 800 validation and 800 test clips. Each training track supplies a random one of its three segments per epoch. Train-only normalization uses all three training segments. Adam lr 0.001, weight decay 0.0001, batch 32, masking augmentation, ReduceLROnPlateau and at most 40 epochs with patience 10. Validation selected epoch 33. The static-quantization implementation calibrates on the first 500 training tracks using center segments; this ordering is not a guarantee of representative genre coverage.
 
-Full FMA-small provides 6,394 decodable training tracks, 800 validation tracks and 800 test tracks. Adam, cross-entropy, masking augmentation, validation macro-F1 checkpoint selection and early stopping are used. Static INT8 calibration uses training examples only. Threshold and FP32/INT8 selection are frozen before test evaluation in results/full_selection.json.
+Validation compares FP32/INT8 and center/mean3. The selected INT8 mean3 variant has validation accuracy 58.625% and macro-F1 0.5673. The decision and threshold are frozen before test in [selection.json](results/multisegment/selection.json).
 
-Test accuracy: 48%; macro-F1: 0.4694. Automatic tagging covers 24.25% of test tracks with 72.68% accepted accuracy. The proposed 80% accuracy at 50% coverage target is NOT met. Confidence scores can be wrong and are not calibrated probabilities. Genres outside the eight dataset classes are unsupported.
+## Current measurements
 
-INT8 artifact: 204,584 bytes; FP32: 720,256 bytes. Local warm CPU prediction p95: INT8 4.85 ms, FP32 7.14 ms, two threads, batch one, 600 calls each. This excludes audio decoding and spectrogram preparation. See results/local_latency.json; runner measurements remain separately in comparison.csv.
+Test: accuracy 50.875%, macro-F1 0.4953. Automatic tags: 235/800 accepted (29.375% coverage), 75.32% correct. The proposed 80% accuracy at 50% coverage is not reached. Source: [test_metrics.json](results/multisegment/test_metrics.json).
 
-The full test includes tracks previously inspected in the pilot. Results identify these and report the remaining test subset separately. The previous pilot is archived in results/pilot.
+Artifact size: 204,584 bytes. Local p95: 25.30 ms for the three-ready-spectrogram inference workload, 20 warmups and 600 repetitions, two threads. Loading and feature construction are excluded. This is not end-to-end file-processing latency. Source: [local_latency.json](results/multisegment/local_latency.json). HTTP verification is recorded separately in results/project_deployment.json.
+
+## Limitations
+
+The official test has been inspected in earlier experiments, so this is not a fresh holdout. Softmax scores are not calibrated correctness probabilities. Out-of-distribution music, genre overlap, noise and class imbalance can affect predictions. Static calibration ordering is another limitation. No reliable deployment quality beyond the eight classes is established.
+
+The optional RMS hardening mode is a separate small local audit, requires human review, and does not change the default metrics above. See hardening.md. Previous models and their original metrics are explicitly historical in results/single_segment and results/pilot; they are not current measurements.

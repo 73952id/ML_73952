@@ -1,44 +1,51 @@
 # A Local Tool for Organizing Music by Genre
 
-## Current deployed version: three segments
+Mariia Liutenko, 73952
 
-The app averages eight-class probability vectors from three five-second segments at 10%, 50% and 90% of the available start range. The INT8 model and aggregation were chosen on validation. Threshold: 0.627833. Test accuracy: 50.875%; macro-F1: 0.4953. Automatic-tag accuracy: 75.32% at 29.375% coverage. The 80% / 50% target is not met. Test has been inspected in earlier experiments and is not a fresh holdout.
+The local tool suggests one of eight genres. It exports confirmed tags to CSV and leaves uncertain predictions for a person to review. Original audio files are unchanged.
 
-Local warm prediction p95 for all three ready spectrograms is 25.30 ms (600 calls, two threads), excluding decoding and spectrogram preparation. Model size: 204,584 bytes. See results/multisegment for the experiment and local_latency.json. The earlier single-segment experiment is preserved in results/single_segment; its root history/comparison files describe that earlier run.
+## Current model: three segments, INT8
 
+The app loads `results/multisegment/int8.pt`. It analyzes three five-second segments and averages their eight-class probability vectors. The model, aggregation and threshold were selected on validation.
 
-Mariia Liutenko Â· 73952
+| Current test metric | Result |
+|---|---:|
+| Accuracy | 50.875% |
+| Macro-F1 | 0.4953 |
+| Automatic-tag accuracy | 75.32% |
+| Automatic-tag coverage | 29.375% |
+| Model size | 204,584 bytes |
+| Local prediction p95, three ready spectrograms | 25.30 ms |
 
-This prototype suggests a genre for local music files. Confident suggestions become tags in an exported CSV. Uncertain suggestions wait for a person to choose the final tag. Audio is processed on this computer.
+The 80% accepted-accuracy / 50% coverage target is **not met**. The official test has been inspected in earlier experiments; this is not a fresh holdout. Prediction timing excludes audio loading and spectrogram preparation.
 
-## Start
+## Show the project
 
-From the repository root in PowerShell:
+Open [baseline.ipynb](baseline.ipynb): current test results, validation choices, current training curve, local latency and an actual genre-tag example come first. The last section is explicitly historical.
+
+Start the local app from the repository root:
 
 ```powershell
 .\project\start.ps1
 ```
 
-Open <http://127.0.0.1:8765>. Select one or more MP3, WAV, FLAC or OGG files, click **Suggest genres**, review uncertain suggestions, and save the CSV. The original audio files are unchanged. Stop the server with Ctrl+C.
-
-The launcher uses `project/.venv` if present, otherwise the repository's existing `lab01/.venv`. It does not change the laboratory environment. This checkout has the additional audio reader installed in the ignored `project/.runtime` folder.
-
-For a fresh installation:
+Open http://127.0.0.1:8765 and select local files. Stop with Ctrl+C. For a terminal example:
 
 ```powershell
-python -m venv project/.venv
-.\project\.venv\Scripts\python.exe -m pip install -r project/requirements.txt
-.\project\start.ps1
+.\lab01\.venv\Scripts\python.exe -m project.src.predict project/data/audio/013706.mp3
 ```
 
-## Full-data version
+Fresh installation: create `project/.venv`, install `project/requirements.txt`, then use start.ps1. The launcher otherwise uses the existing course environment. The ignored `.runtime` folder holds local compatibility dependencies in this checkout.
 
-The full experiment finished successfully in [GitHub Actions](https://github.com/73952id/ML_73952/actions/runs/49411706551). The local app now loads its INT8 model. See model_card.md, data_card.md and cloud_training.md.
+## Where each experiment lives
 
-7,994 clips were usable; six decode failures are recorded. Test accuracy is 48%, macro-F1 0.4694. Automatic tags have 72.68% accuracy at 24.25% coverage: the proposed quality/coverage target is not yet met. The model is 205 KB and local warm forward p95 is 4.85 ms, excluding preprocessing.
+| Experiment | Status | Evidence |
+|---|---|---|
+| Three segments, full data | **Current app model** | [results/multisegment](results/multisegment/README.md) |
+| One center segment, full data | Historical | [results/single_segment](results/single_segment/README.md) |
+| 560-track pilot | Historical; different test sample size | [results/pilot](results/pilot/README.md) |
+| Corruption audit and optional RMS mode | Separate limited local audit | [hardening.md](hardening.md) |
 
-`results/comparison.csv` compares FP32 and INT8 on the runner; `results/local_latency.json` measures this laptop. `results/pilot` preserves the old experiment. `baseline.ipynb` displays the completed experiment and saved evidence. Full raw audio stays off the laptop; eight validation spectrograms are saved for local speed checks.
+The results root holds current app configuration and current-result aliases, plus shared track manifests and download metadata. [results/README.md](results/README.md) explains every root file. Historical histories, timing tables and FP32/INT8 comparisons stay inside their experiment folders.
 
-## Robustness audit (Lab 11)
-
-See [hardening.md](hardening.md) for measured audio corruptions, per-genre slices and a validation-selected loudness mitigation. Use `python -m project.src.predict PATH_TO_AUDIO --hardening` for the opt-in robust mode. It requires manual review; the regular app keeps its existing calibrated preprocessing.
+See [model_card.md](model_card.md), [data_card.md](data_card.md), [deployment.md](deployment.md) and [cloud_training.md](cloud_training.md). The optional `--hardening` mode requires human review and is not included in the current full-test metrics above.

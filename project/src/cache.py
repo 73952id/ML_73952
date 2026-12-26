@@ -24,6 +24,8 @@ def main():
     parser.add_argument('--wait-for-download',action='store_true')
     args=parser.parse_args()
     torch.set_num_threads(2)
+    out = ROOT/'results/single_segment'
+    out.mkdir(parents=True, exist_ok=True)
     manifest,prefix,fingerprint=paths()
     frame=pd.read_csv(manifest)
     feature_path=Path(str(prefix)+'.npy');status_path=Path(str(prefix)+'_status.npy')
@@ -64,15 +66,15 @@ def main():
     assert not (statuses==0).any()
     frame['cache_index']=np.arange(len(frame))
     valid=frame.loc[statuses==1].copy()
-    valid.to_csv(ROOT/'results/manifest.csv',index=False)
-    frame.loc[statuses==-1].assign(reason=lambda d:d.track_id.astype(str).map(failures)).to_csv(ROOT/'results/excluded_tracks.csv',index=False)
+    valid.to_csv(out/'manifest.csv',index=False)
+    frame.loc[statuses==-1].assign(reason=lambda d:d.track_id.astype(str).map(failures)).to_csv(out/'excluded_tracks.csv',index=False)
     metadata={'fingerprint':fingerprint,'features':str(feature_path.relative_to(ROOT)),
               'status':str(status_path.relative_to(ROOT)),'shape':list(shape),'dtype':'float32',
               'requested_tracks':len(frame),'usable_tracks':len(valid),
               'excluded_tracks':len(frame)-len(valid),'split_sizes':valid.split.value_counts().to_dict(),
               'cache_key':'full manifest bytes and audio preprocessing source SHA256',
               'segment':'middle five seconds, unchanged from pilot'}
-    (ROOT/'results/cache_config.json').write_text(json.dumps(metadata,indent=2),encoding='utf-8')
+    (out/'cache_config.json').write_text(json.dumps(metadata,indent=2),encoding='utf-8')
     print(json.dumps(metadata,indent=2),flush=True)
 
 

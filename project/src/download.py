@@ -159,7 +159,9 @@ def main():
     for first, second in [('training', 'validation'), ('training', 'test'), ('validation', 'test')]:
         assert not artist_sets[first] & artist_sets[second], 'Artist leakage between splits'
     filename = 'manifest_full.csv' if args.full else 'manifest.csv'
-    manifest.to_csv(ROOT / 'results' / filename, index=False)
+    result_dir = ROOT / 'results' if args.full else ROOT / 'results/pilot'
+    result_dir.mkdir(parents=True, exist_ok=True)
+    manifest.to_csv(result_dir / filename, index=False)
     remote = RemoteZip('fma_small.zip')
     with zipfile.ZipFile(remote) as archive:
         infos = {i.filename: i for i in archive.infolist()}
@@ -192,7 +194,7 @@ def main():
     audit['manifest'] = filename
     audit['download_workers'] = args.workers
     audit_name = 'data_audit_full.json' if args.full else 'data_audit.json'
-    (ROOT / 'results' / audit_name).write_text(json.dumps(audit, indent=2), encoding='utf-8')
+    (result_dir / audit_name).write_text(json.dumps(audit, indent=2), encoding='utf-8')
     print(manifest.groupby(['split', 'genre']).size().to_string(), flush=True)
 
 

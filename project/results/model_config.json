@@ -17,7 +17,7 @@
   "backend": "fbgemm",
   "training_scope": "Full FMA-small: 7994 usable tracks in official splits",
   "segment_seconds": 5,
-  "segment_position": "center",
+  "segment_position": "three relative positions in the available five-second start range",
   "best_epoch": 33,
   "variants": {
     "int8": {
@@ -31,5 +31,6 @@
     0.1,
     0.5,
     0.9
-  ]
+  ],
+  "experiment": "multisegment"
 }

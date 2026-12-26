@@ -21,7 +21,7 @@ from .model import FullGenreCNN
 from .quantize import static_int8
 from .pilot_train import selective
 
-OUT=ROOT/'results'
+OUT=ROOT/'results/single_segment'
 
 
 def write(name,value):
@@ -107,7 +107,7 @@ def main():
     parser.add_argument('--patience',type=int,default=10);args=parser.parse_args()
     torch.set_num_threads(2);torch.manual_seed(42);np.random.seed(42);random.seed(42)
     if (OUT/'full_complete.json').exists():
-        print('Full experiment already complete; inspect results/metrics.json. Use a separate run for a new study.',flush=True)
+        print('Full experiment already complete; inspect results/single_segment/metrics.json. Use a separate run for a new study.',flush=True)
         return
     cache=json.loads((OUT/'cache_config.json').read_text())
     frame=pd.read_csv(OUT/'manifest.csv');genres=sorted(frame.genre.unique().tolist())
@@ -189,7 +189,7 @@ def main():
         probs=probabilities(deployed,validation);threshold=choose_threshold(probs,validation.labels)
         decisions[name]={**quality(probs,validation.labels),'threshold':threshold,
                          'selective':selective(probs,validation.labels,threshold),**timings[name],
-                         'artifact':f'results/models/{name}.pt','model_bytes':(OUT/f'models/{name}.pt').stat().st_size}
+                         'artifact':f'results/single_segment/models/{name}.pt','model_bytes':(OUT/f'models/{name}.pt').stat().st_size}
     q,f=decisions['int8'],decisions['fp32']
     quant_ok=q['macro_f1']>=f['macro_f1']-.02 and q['forward_p95_ms']<=50 and q['model_bytes']<=5_000_000
     if f['selective']['target_met'] and not q['selective']['target_met']:quant_ok=False
@@ -199,7 +199,7 @@ def main():
           'test_used_for_selection':False,'frozen_before_test_utc':pd.Timestamp.now(tz='UTC').isoformat()})
     print('Frozen selection:',selected,json.dumps(decisions),flush=True)
     test_frame=frame.loc[frame.split=='test'].copy()
-    pilot_ids=set(pd.read_csv(OUT/'pilot/manifest.csv').query("split == 'test'").track_id)
+    pilot_ids=set(pd.read_csv(ROOT/'results/pilot/manifest.csv').query("split == 'test'").track_id)
     unseen=~test_frame.track_id.isin(pilot_ids).to_numpy();comparisons=[];all_metrics={}
     for name,deployed in models.items():
         probs=probabilities(deployed,test);threshold=decisions[name]['threshold']
@@ -230,7 +230,7 @@ def main():
     # Selection was fixed before test; do not choose by these test numbers.
     metrics=all_metrics[selected];shutil.copy2(OUT/f'models/{selected}.pt',OUT/'genre_cnn.pt')
     write('model_config.json',{'genres':genres,'threshold':decisions[selected]['threshold'],'seed':42,'threads':2,
-          'artifact':f'results/models/{selected}.pt','selected_variant':selected,'backend':'fbgemm' if selected=='int8' else 'CPU',
+          'artifact':f'results/single_segment/models/{selected}.pt','selected_variant':selected,'backend':'fbgemm' if selected=='int8' else 'CPU',
           'training_scope':f'Full FMA-small: {len(frame)} usable tracks in official splits','segment_seconds':5,'segment_position':'center','best_epoch':best_epoch,
           'variants':{name:{'artifact':d['artifact'],'threshold':d['threshold'],'dtype':name} for name,d in decisions.items()}})
     for stem,suffix in [('test_predictions','csv'),('confusion_matrix','csv'),('classification_report','json')]:
