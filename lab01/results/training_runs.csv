@@ -1,0 +1,11 @@
+model,repetition,training_ms
+LogisticRegression,1,663.4331
+LogisticRegression,2,626.4336
+LogisticRegression,3,609.728
+LogisticRegression,4,627.822
+LogisticRegression,5,677.6018
+RandomForest,1,461.1653
+RandomForest,2,459.7595
+RandomForest,3,422.6914
+RandomForest,4,352.2459
+RandomForest,5,381.9641

@@ -1,0 +1,2 @@
+# Local override only; preserves the shared environment used by other labs.
+psutil==5.9.8

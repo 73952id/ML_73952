@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "train_rows": 398,
+  "test_rows": 171,
+  "training_warmups": 1,
+  "training_repetitions": 5,
+  "inference_warmups": 1,
+  "inference_repetitions": 100,
+  "memory": "separate one-fit and 100-prediction calls, psutil RSS sampler thread, requested interval 1 ms",
+  "latency_excludes": "RSS sampler, model construction, garbage collection, serialization and test evaluation",
+  "units": "ms, bytes; KB and RSS MB use powers of 1024",
+  "warning": "RSS includes interpreter, libraries and resident models/data; sampling can miss brief peaks; no hardware isolation"
+}

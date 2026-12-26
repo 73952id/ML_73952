@@ -1,0 +1,9 @@
+model,target,latency_pass,model_size_pass,memory_pass_at_stated_capacity,capacity_tested_mb,all_measured_budgets_pass
+LogisticRegression,Cloud,True,True,True,1024,True
+LogisticRegression,Edge,True,True,True,256,True
+LogisticRegression,Mobile,True,True,True,256,True
+LogisticRegression,TinyML,True,True,False,0.25,False
+RandomForest,Cloud,True,True,True,1024,True
+RandomForest,Edge,True,True,True,256,True
+RandomForest,Mobile,True,True,True,256,True
+RandomForest,TinyML,True,False,False,0.25,False
