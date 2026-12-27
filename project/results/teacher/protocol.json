@@ -1,6 +1,6 @@
 {
   "stage": 5,
-  "status": "technical_preflight_passed_quality_not_run",
+  "status": "full_encrypted_transfer_and_train_validation_extraction_in_progress",
   "candidate": "m-a-p/MERT-v1-95M",
   "source": "https://huggingface.co/m-a-p/MERT-v1-95M",
   "revision": "11578f29d5e7d7630ffa613f850abe1dbcd6141b",
@@ -98,5 +98,17 @@
     "estimated_train_validation_hours": 2.896188079015021,
     "full_extraction_started": false,
     "classifier_fitted": false
+  },
+  "cloud_extraction": {
+    "user_authorized_full_encrypted_release": true,
+    "secret_name": "PROJECT_MERT_DATA_KEY",
+    "train_tracks": 6394,
+    "validation_tracks": 800,
+    "max_tracks_per_part": 600,
+    "checkpoint_every_tracks": 25,
+    "encrypted_feature_artifacts": true,
+    "artifact_retention_days": 7,
+    "test_extraction": false,
+    "classifier_fitting": false
   }
 }

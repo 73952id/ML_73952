@@ -1,19 +1,32 @@
-name: Project MERT preflight launcher
-run-name: MERT project short runner probe (${{ inputs.input_kind }})
+name: Project MERT launcher
+run-name: MERT project (${{ inputs.input_kind }})
 on:
   workflow_dispatch:
     inputs:
       input_kind:
-        description: Short preflight input type
+        description: Preflight or authorized train-validation extraction
         type: choice
-        options: [synthetic, real]
+        options: [synthetic, real, extract]
         default: synthetic
+      shard:
+        description: One ready extraction part, or all after full transfer
+        type: string
+        default: all
 permissions:
   contents: read
+  actions: read
 jobs:
   preflight:
+    if: inputs.input_kind != 'extract'
     uses: ./.github/workflows/project-mert-preflight.yml
     with:
       input_kind: ${{ inputs.input_kind }}
     secrets:
       PROJECT_MERT_PREFLIGHT_KEY: ${{ secrets.PROJECT_MERT_PREFLIGHT_KEY }}
+  extract:
+    if: inputs.input_kind == 'extract'
+    uses: ./.github/workflows/project-mert-extract.yml
+    with:
+      shard: ${{ inputs.shard }}
+    secrets:
+      PROJECT_MERT_DATA_KEY: ${{ secrets.PROJECT_MERT_DATA_KEY }}

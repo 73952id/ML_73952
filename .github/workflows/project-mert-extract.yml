@@ -1,0 +1,76 @@
+name: Project MERT train-validation feature parts
+on:
+  workflow_call:
+    inputs:
+      shard:
+        type: string
+        default: all
+    secrets:
+      PROJECT_MERT_DATA_KEY:
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: project-mert-extraction-${{ inputs.shard }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      parts: ${{ steps.parts.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: parts
+        env:
+          REQUESTED_SHARD: ${{ inputs.shard }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          c = json.loads(Path('project/teacher_inputs/catalog.json').read_text())
+          p = {x['id']:x for x in c['parts']}
+          assert all(p[x]['split'] in ['training','validation'] for x in c['extract_ids'])
+          requested = os.environ['REQUESTED_SHARD']
+          selected = c['extract_ids'] if requested == 'all' else [requested]
+          assert all(x in c['extract_ids'] and 'asset_api_url' in p[x] for x in selected)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('parts='+json.dumps(selected)+'\n')
+          PY
+  extract:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install frozen CPU encoder dependencies
+        run: |
+          python -m pip install torch==2.3.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r project/requirements.txt -r project/requirements-teacher.txt PyNaCl==1.5.0
+      - name: Extract one train or validation part, resuming if available
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROJECT_MERT_DATA_KEY: ${{ secrets.PROJECT_MERT_DATA_KEY }}
+        run: python -m project.src.teacher_extract --shard '${{ matrix.part }}'
+      - name: Preserve encrypted feature checkpoint and counts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mert-features-${{ matrix.part }}
+          path: project/.runtime/mert_extract/${{ matrix.part }}/public/
+          retention-days: 7
+          overwrite: true
+          if-no-files-found: warn
