@@ -27,3 +27,7 @@ Source and revision: `m-a-p/MERT-v1-95M`, `11578f29d5e7d7630ffa613f850abe1dbcd61
 ## Observed result
 
 The [first manual project run](https://github.com/73952id/ML_73952/actions/runs/52157971313) completed successfully. Median model compute was 2.51 seconds per three-excerpt synthetic example on four Linux CPUs. This suggests roughly five hours of model compute for train/validation, excluding real data transfer and decoding. The report is saved permanently in [results/teacher/runner/](results/teacher/runner/README.md). No user audio was uploaded and no full extraction was started. Main and labs were unchanged.
+
+## Authorized real-track probe
+
+The repository owner explicitly authorized a public Release containing only an encrypted archive of the three supplied training tracks and its decryption key in a dedicated Actions Secret. The encrypted archive is 2.73MB and is not committed to Git. The real mode decrypts it on the runner, verifies both checksums and the exact three-member list, removes the key/token from the child process environment, runs the same preflight, and deletes the temporary archive afterward. Only small diagnostic JSON/CSV files are uploaded. Neither full extraction nor classifier training is enabled. Run the project launcher on the probe branch with input_kind=real. Synthetic mode remains the default.

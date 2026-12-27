@@ -1,7 +1,19 @@
 name: Project MERT runner preflight
 on:
   workflow_dispatch:
+    inputs:
+      input_kind:
+        type: choice
+        options: [synthetic, real]
+        default: synthetic
   workflow_call:
+    inputs:
+      input_kind:
+        type: string
+        default: synthetic
+    secrets:
+      PROJECT_MERT_PREFLIGHT_KEY:
+        required: false
 
 permissions:
   contents: read
@@ -29,8 +41,18 @@ jobs:
           python -m pip install -r project/requirements.txt -r project/requirements-teacher.txt
       - name: Run existing project tests
         run: python -m unittest discover -s project/tests -v
+      - name: Install decryption dependency for authorized real probe
+        if: inputs.input_kind == 'real'
+        run: python -m pip install PyNaCl==1.5.0
       - name: Benchmark pinned MERT on synthetic inputs without user audio
+        if: inputs.input_kind != 'real'
         run: python -m project.src.runner_preflight --synthetic
+      - name: Benchmark pinned MERT on the three authorized training tracks
+        if: inputs.input_kind == 'real'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROJECT_MERT_PREFLIGHT_KEY: ${{ secrets.PROJECT_MERT_PREFLIGHT_KEY }}
+        run: python -m project.src.runner_preflight
       - name: Save small diagnostic report only
         if: always()
         uses: actions/upload-artifact@v4

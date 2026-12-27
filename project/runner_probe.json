@@ -1,0 +1,19 @@
+{
+  "track_ids": [
+    26754,
+    66643,
+    109355
+  ],
+  "asset_api_url": "https://api.github.com/repos/73952id/ML_73952/releases/assets/954034863",
+  "encrypted_sha256": "5d3275471aac1fc9c536d7aaf939e517379e735aef8b233f20ae743e726b0768",
+  "archive_sha256": "bdd2aef2b954565c18dbdf7b74b7c51638cd33f3263b628e6c260e869898d48f",
+  "encrypted_bytes": 2734303,
+  "model_sha256": {
+    "modeling_MERT.py": "6c3ee73cef6f0c30ef494f88d96f891fa6925ffe663fa391b512f4b57abecc6c",
+    "configuration_MERT.py": "0ddc7981aa31f7682c616d2b9dbb9bc548589b9322af89961669a2697f3b01ce",
+    "config.json": "ea2627c4c7825cd66f3c944b6b966331604c35928174e0100cd4a82829424e32",
+    "preprocessor_config.json": "cc5a5e4a5d3b1a758a5ed984b2eaa15bb0522d811d44a9eed82bfca4baa0dc8f",
+    "pytorch_model.bin": "a2b8b747f72c06e0595aeae41ae5473f4364938c6b39b2c58be38c48e6bd3fcd"
+  },
+  "source": "Three original tracks from the user-provided local FMA ZIP; encrypted with PyNaCl SecretBox; key held only in Actions secret and ignored local runtime."
+}

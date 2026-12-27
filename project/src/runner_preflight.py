@@ -72,13 +72,17 @@ def main():
         expected = {f'fma_small/{i//1000:03d}/{i:06d}.mp3' for i in spec['track_ids']}
         if set(source.namelist()) != expected:
             raise ValueError('Probe must contain exactly the three specified training tracks')
-    subprocess.run([sys.executable, '-m', 'project.src.teacher_preflight', '--archive', str(archive),
-                    '--output-dir', str(ROOT / '.runtime/mert_runner_results')], check=True)
+    try:
+        subprocess.run([sys.executable, '-m', 'project.src.teacher_preflight', '--archive', str(archive),
+                        '--output-dir', str(ROOT / '.runtime/mert_runner_results')], check=True)
+    finally:
+        archive.unlink(missing_ok=True)
+        encrypted.unlink(missing_ok=True)
     report = ROOT / '.runtime/mert_runner_results'
     machine = {'github_run_id':os.environ.get('GITHUB_RUN_ID'), 'github_sha':os.environ.get('GITHUB_SHA'),
                'runner_os':os.environ.get('RUNNER_OS'), 'logical_cpus':os.cpu_count(),
                'disk_free_bytes':shutil.disk_usage(ROOT).free,
-               'input_tracks':spec['track_ids'], 'full_extraction_started':False}
+               'input_tracks':spec['track_ids'], 'input_kind':'user_training_audio', 'full_extraction_started':False}
     (report / 'runner.json').write_text(json.dumps(machine, indent=2), encoding='utf-8')
     print('Hosted three-track preflight complete; no full extraction or model fitting.')
 

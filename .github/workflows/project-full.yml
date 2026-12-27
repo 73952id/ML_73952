@@ -1,9 +1,19 @@
 name: Project MERT preflight launcher
-run-name: MERT project short runner probe
+run-name: MERT project short runner probe (${{ inputs.input_kind }})
 on:
   workflow_dispatch:
+    inputs:
+      input_kind:
+        description: Short preflight input type
+        type: choice
+        options: [synthetic, real]
+        default: synthetic
 permissions:
   contents: read
 jobs:
   preflight:
     uses: ./.github/workflows/project-mert-preflight.yml
+    with:
+      input_kind: ${{ inputs.input_kind }}
+    secrets:
+      PROJECT_MERT_PREFLIGHT_KEY: ${{ secrets.PROJECT_MERT_PREFLIGHT_KEY }}
