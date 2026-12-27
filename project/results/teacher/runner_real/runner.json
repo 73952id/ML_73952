@@ -1,0 +1,14 @@
+{
+  "github_run_id": "52160298953",
+  "github_sha": "9d2229b5fb9bdeddff8425801bb1f84a29531104",
+  "runner_os": "Linux",
+  "logical_cpus": 4,
+  "disk_free_bytes": 88475295744,
+  "input_tracks": [
+    26754,
+    66643,
+    109355
+  ],
+  "input_kind": "user_training_audio",
+  "full_extraction_started": false
+}

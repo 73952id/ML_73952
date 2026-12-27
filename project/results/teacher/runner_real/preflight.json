@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "input_kind": "user_training_audio",
+  "baseline_files_checked": [
+    "manifest.csv"
+  ],
+  "model": "m-a-p/MERT-v1-95M",
+  "revision": "11578f29d5e7d7630ffa613f850abe1dbcd6141b",
+  "device": "cpu",
+  "threads": 4,
+  "torch_version": "2.3.1+cpu",
+  "python_version": "3.11.18",
+  "parameters": 94371712,
+  "model_file_bytes": 377552987,
+  "load_seconds": 1.172043690999999,
+  "warmup_calls": 1,
+  "warmup_seconds": 1.3284509460000038,
+  "tracks": [
+    {
+      "track_id": 26754,
+      "split": "training",
+      "original_sample_rate": 44100,
+      "input_shape": [
+        3,
+        120000
+      ],
+      "hidden_state_shape": [
+        3,
+        374,
+        768
+      ],
+      "output_shape": [
+        768
+      ],
+      "preparation_seconds": 0.06852659999998423,
+      "inference_seconds": [
+        1.3601036539999996,
+        1.353841234000015,
+        1.3629003470000214
+      ],
+      "median_inference_seconds": 1.3601036539999996,
+      "repeat_max_absolute_difference": 0.0
+    },
+    {
+      "track_id": 66643,
+      "split": "training",
+      "original_sample_rate": 44100,
+      "input_shape": [
+        3,
+        120000
+      ],
+      "hidden_state_shape": [
+        3,
+        374,
+        768
+      ],
+      "output_shape": [
+        768
+      ],
+      "preparation_seconds": 0.06955062000000112,
+      "inference_seconds": [
+        1.390792777999991,
+        1.359584792999982,
+        1.3797511710000094
+      ],
+      "median_inference_seconds": 1.3797511710000094,
+      "repeat_max_absolute_difference": 0.0
+    },
+    {
+      "track_id": 109355,
+      "split": "training",
+      "original_sample_rate": 44100,
+      "input_shape": [
+        3,
+        120000
+      ],
+      "hidden_state_shape": [
+        3,
+        374,
+        768
+      ],
+      "output_shape": [
+        768
+      ],
+      "preparation_seconds": 0.07153935499999875,
+      "inference_seconds": [
+        1.467903782999997,
+        1.4253918389999853,
+        1.446494840999975
+      ],
+      "median_inference_seconds": 1.446494840999975,
+      "repeat_max_absolute_difference": 0.0
+    }
+  ],
+  "median_model_seconds_per_track": 1.3797511710000094,
+  "median_preparation_seconds_per_track": 0.06955062000000112,
+  "approximate_training_validation_hours": 2.896188079015021,
+  "approximate_all_splits_hours": 3.21825514368169,
+  "pooled_feature_cache_bytes": 24557568,
+  "process_rss_bytes": 1135325184,
+  "process_peak_working_set_bytes": null,
+  "estimates_caveat": "Only three training tracks and three repeats each; extrapolation, not a latency p95 or guaranteed full-run duration. Excludes classifier fitting, storage overhead, long-run thermal effects and model download.",
+  "baseline_unchanged": true,
+  "weights_frozen": true,
+  "training_performed": false,
+  "validation_scored": false,
+  "test_scored": false,
+  "genre_quality_measured": false
+}

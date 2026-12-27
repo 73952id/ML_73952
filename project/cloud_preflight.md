@@ -31,3 +31,7 @@ The [first manual project run](https://github.com/73952id/ML_73952/actions/runs/
 ## Authorized real-track probe
 
 The repository owner explicitly authorized a public Release containing only an encrypted archive of the three supplied training tracks and its decryption key in a dedicated Actions Secret. The encrypted archive is 2.73MB and is not committed to Git. The real mode decrypts it on the runner, verifies both checksums and the exact three-member list, removes the key/token from the child process environment, runs the same preflight, and deletes the temporary archive afterward. Only small diagnostic JSON/CSV files are uploaded. Neither full extraction nor classifier training is enabled. Run the project launcher on the probe branch with input_kind=real. Synthetic mode remains the default.
+
+## Real-audio result
+
+The [authorized real probe](https://github.com/73952id/ML_73952/actions/runs/52160298953) completed successfully. It measured 1.38 seconds of model time per track plus 0.07 seconds preparation, using three original training tracks and three five-second excerpts each. Temporary plaintext inputs were deleted on the runner; only diagnostics were retained. No full extraction or classifier fit was launched. The permanent evidence is [results/teacher/runner_real/](results/teacher/runner_real/README.md). Only the short probe data transfer is currently configured.

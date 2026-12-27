@@ -1,0 +1,12 @@
+{
+  "release_url": "https://github.com/73952id/ML_73952/releases/tag/project-mert-probe-inputs-v1",
+  "asset_id": 954034863,
+  "encrypted_bytes": 2734303,
+  "tracks": [
+    26754,
+    66643,
+    109355
+  ],
+  "secret_name": "PROJECT_MERT_PREFLIGHT_KEY",
+  "plaintext_audio_published": false
+}

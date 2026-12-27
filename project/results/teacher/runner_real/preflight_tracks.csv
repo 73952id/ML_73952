@@ -1,0 +1,4 @@
+track_id,genre,split,artist_id,path,cache_index
+26754,Pop,training,6774,data/audio/026754.mp3,5702
+66643,Pop,training,13890,data/audio/066643.mp3,5937
+109355,Rock,training,15300,data/audio/109355.mp3,6865

@@ -84,5 +84,19 @@
     "median_model_seconds": 2.513990136000004,
     "full_extraction_started": false,
     "real_audio_transferred": false
+  },
+  "cloud_real_preflight": {
+    "status": "passed",
+    "run_url": "https://github.com/73952id/ML_73952/actions/runs/52160298953",
+    "input_kind": "user_training_audio",
+    "track_ids": [
+      26754,
+      66643,
+      109355
+    ],
+    "median_model_seconds": 1.3797511710000094,
+    "estimated_train_validation_hours": 2.896188079015021,
+    "full_extraction_started": false,
+    "classifier_fitted": false
   }
 }
