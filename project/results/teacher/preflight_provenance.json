@@ -1,0 +1,23 @@
+{
+  "model": "m-a-p/MERT-v1-95M",
+  "revision": "11578f29d5e7d7630ffa613f850abe1dbcd6141b",
+  "source": "https://huggingface.co/m-a-p/MERT-v1-95M",
+  "license": "CC-BY-NC-4.0; retain attribution and noncommercial conditions",
+  "files_sha256": {
+    "modeling_MERT.py": "6c3ee73cef6f0c30ef494f88d96f891fa6925ffe663fa391b512f4b57abecc6c",
+    "configuration_MERT.py": "0ddc7981aa31f7682c616d2b9dbb9bc548589b9322af89961669a2697f3b01ce",
+    "config.json": "ea2627c4c7825cd66f3c944b6b966331604c35928174e0100cd4a82829424e32",
+    "preprocessor_config.json": "cc5a5e4a5d3b1a758a5ed984b2eaa15bb0522d811d44a9eed82bfca4baa0dc8f",
+    "pytorch_model.bin": "a2b8b747f72c06e0595aeae41ae5473f4364938c6b39b2c58be38c48e6bd3fcd"
+  },
+  "implementation_review": "Pinned files inspected before local import; model definitions and library imports; no code or example audio downloaded at inference",
+  "weight_loading": "torch.load(map_location=cpu, weights_only=True), strict state-dict loading",
+  "dependencies": {
+    "torch": "2.3.1",
+    "transformers": "4.35.2",
+    "huggingface_hub": "0.20.3",
+    "tokenizers": "0.15.2",
+    "safetensors": "0.4.5",
+    "numpy": "1.26.4"
+  }
+}

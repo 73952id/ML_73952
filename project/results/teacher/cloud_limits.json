@@ -1,0 +1,24 @@
+{
+  "repository": "73952id/ML_73952",
+  "private": false,
+  "default_branch": "main",
+  "actions_settings_status": 200,
+  "actions_enabled": true,
+  "billing_api_status": 404,
+  "checked_utc": "2026-12-27T19:10:49.847426+00:00",
+  "standard_public_linux_compute": "Free according to GitHub documentation; no larger/GPU runner selected",
+  "documented_job_limit_hours": 6,
+  "probe_timeout_minutes": 20,
+  "runner": "ubuntu-24.04",
+  "artifact_retention_days": 3,
+  "artifact_contents": "JSON/CSV diagnostics only; no model weights, feature arrays or audio",
+  "cache_enabled": false,
+  "full_extraction_started": false,
+  "input_kind": "synthetic_noise_no_user_audio",
+  "billing_caveat": "Billing API returned 404; private account totals and storage allowance were not available through this credential",
+  "sources": [
+    "https://docs.github.com/en/actions/reference/limits",
+    "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+    "https://docs.github.com/en/actions/concepts/billing-and-usage"
+  ]
+}

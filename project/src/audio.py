@@ -39,8 +39,9 @@ WINDOW = torch.hann_window(N_FFT)
 
 
 def load_segment(path, position=0.5):
-    # Use the middle five seconds consistently in training and prediction.
-    with sf.SoundFile(str(path)) as audio:
+    # Accept both local paths and an uploaded ZIP member held in memory.
+    source = str(path) if isinstance(path, (str, Path)) else path
+    with sf.SoundFile(source) as audio:
         sample_rate = audio.samplerate
         frames = SECONDS * sample_rate
         audio.seek(max(0, int((len(audio) - frames) * position)))
