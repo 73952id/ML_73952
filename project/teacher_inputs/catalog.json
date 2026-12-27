@@ -3644,7 +3644,12 @@
         "fma_small/055/055436.mp3",
         "fma_small/055/055437.mp3",
         "fma_small/055/055480.mp3"
-      ]
+      ],
+      "archive_sha256": "ad86cf011105fb8bffe2084ba98cfc59ce461c25710f0d6fc2a0ddbe09e3e371",
+      "encrypted_sha256": "457d22569438697dc766379a74040d6c11602dc1320248da9abe5a92e79c1827",
+      "encrypted_bytes": 607017590,
+      "asset_id": 954241765,
+      "asset_api_url": "https://api.github.com/repos/73952id/ML_73952/releases/assets/954241765"
     },
     {
       "id": "training-003",
