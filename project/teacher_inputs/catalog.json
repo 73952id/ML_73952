@@ -6070,7 +6070,12 @@
         "fma_small/085/085792.mp3",
         "fma_small/085/085816.mp3",
         "fma_small/085/085817.mp3"
-      ]
+      ],
+      "archive_sha256": "526094f5279c60f277572642da1fd9e26a61561cafab46f9879498a0f8e7c9aa",
+      "encrypted_sha256": "596e43f5ab92a51c7e64278bc2884039ca94722d34f5d2d66c8e460b68230c2d",
+      "encrypted_bytes": 631309892,
+      "asset_id": 954347218,
+      "asset_api_url": "https://api.github.com/repos/73952id/ML_73952/releases/assets/954347218"
     },
     {
       "id": "training-005",
