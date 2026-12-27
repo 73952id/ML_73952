@@ -14149,7 +14149,12 @@
         "fma_small/124/124891.mp3",
         "fma_small/124/124892.mp3",
         "fma_small/125/125154.mp3"
-      ]
+      ],
+      "archive_sha256": "edce168ff22c6d5f237865c6585bde7c2d4aa6488ede7195f729ddc30e8c8367",
+      "encrypted_sha256": "811c32fd1dba048c1093b48a538d47ccf62a9d74b9317ff3b45a8427e2b16fc3",
+      "encrypted_bytes": 554687866,
+      "asset_id": 954684425,
+      "asset_api_url": "https://api.github.com/repos/73952id/ML_73952/releases/assets/954684425"
     },
     {
       "id": "validation-001",
