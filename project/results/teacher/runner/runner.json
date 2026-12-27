@@ -1,0 +1,9 @@
+{
+  "github_run_id": "52157971313",
+  "github_sha": "cadf8650fa24245be7ed8800eaffd0971c25d325",
+  "runner_os": "Linux",
+  "logical_cpus": 4,
+  "disk_free_bytes": 88479789056,
+  "input_kind": "synthetic_noise_no_user_audio",
+  "full_extraction_started": false
+}

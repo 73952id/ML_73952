@@ -76,5 +76,13 @@
   "baseline_changed": false,
   "teacher_downloaded": true,
   "teacher_quality_measured": false,
-  "distillation_started": false
+  "distillation_started": false,
+  "cloud_preflight": {
+    "status": "passed_synthetic",
+    "run_url": "https://github.com/73952id/ML_73952/actions/runs/52157971313",
+    "input_kind": "synthetic_noise_no_user_audio",
+    "median_model_seconds": 2.513990136000004,
+    "full_extraction_started": false,
+    "real_audio_transferred": false
+  }
 }

@@ -1,0 +1,80 @@
+{
+  "stage": 5,
+  "status": "synthetic_preflight_passed_quality_not_run",
+  "candidate": "m-a-p/MERT-v1-95M",
+  "source": "https://huggingface.co/m-a-p/MERT-v1-95M",
+  "revision": "11578f29d5e7d7630ffa613f850abe1dbcd6141b",
+  "license": "CC-BY-NC-4.0; retain attribution and noncommercial conditions",
+  "reason": "Music-specific self-supervised representation, unlike previously tried general audio encoders; one candidate, no architecture grid",
+  "input": {
+    "sample_rate": 24000,
+    "seconds": 5,
+    "positions": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "mono": true,
+    "normalization": "Official Wav2Vec2FeatureExtractor configuration; do_normalize=True"
+  },
+  "features": {
+    "encoder_frozen": true,
+    "hidden_layers": "All 13 returned representations, fixed equal average; no layer search",
+    "pooling": "Mean over time, layers, then the three excerpts",
+    "dimensions": 768
+  },
+  "head": {
+    "scaler": "StandardScaler fitted on training features only with artist-balanced sample weights",
+    "classifier": "LogisticRegression",
+    "C": 0.1,
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "seed": 42,
+    "fits": 1,
+    "weights": "Same genre -> artist -> track mass as clean baseline, normalized to mean weight 1"
+  },
+  "data": {
+    "source": "Existing user-provided local FMA-small ZIP only; no external music downloads",
+    "manifest_sha256": "1175578e748c18992b729dbe402f6b57b2d728d6307e387384fc0a2b1331dc24",
+    "training": 6394,
+    "validation": 800,
+    "test": 800,
+    "official_splits_unchanged": true
+  },
+  "technical_preflight": {
+    "status": "synthetic_passed",
+    "cpu_threads": 4,
+    "tracks": 3,
+    "selection": "Fixed training-only tracks before any validation scoring",
+    "checks": [
+      "Pin and inspect model implementation; load weights safely",
+      "Check input rate, feature shape and finite values",
+      "Confirm repeated eval outputs agree",
+      "Measure real CPU time and extrapolate extraction runtime",
+      "Keep weights, dependencies and caches inside project; leave baseline environment unchanged"
+    ],
+    "failure_policy": "Stop on incompatibility, resource failure or failed checks; no automatic substitute model"
+  },
+  "validation_rule": {
+    "threshold": "Maximum validation coverage with empirical accepted accuracy >=0.85, Wilson 95% lower bound >=0.80 and >=40 accepted tracks; score ties kept together",
+    "advance_to_distillation_only_if": {
+      "accuracy_among_accepted_min": 0.85,
+      "coverage_min": 0.5,
+      "macro_f1_min": 0.5438471552507352
+    },
+    "baseline_validation_macro_f1": 0.44384715525073526,
+    "artist_analysis": "Report genre metrics and artist-block uncertainty as supplementary diagnostics; track-level target is unchanged"
+  },
+  "stop_conditions": [
+    "Only one encoder and one classifier fit; no C, layer or segment grid",
+    "Convergence failure is a failed attempt, not permission to increase iterations or switch classifiers silently",
+    "If validation gate fails, stop before test and before distillation",
+    "If validation gate passes, freeze model and threshold before one teacher test evaluation; report target failure honestly"
+  ],
+  "deployment": "Teacher is an intermediate offline training aid, not the deployed 5MB/50ms model. Student constraints remain unchanged.",
+  "test_caveat": "Official test inspected in previous project; not a new independent holdout. MERT pretraining overlap with FMA is unknown.",
+  "baseline_changed": false,
+  "teacher_downloaded": true,
+  "teacher_quality_measured": false,
+  "distillation_started": false
+}

@@ -23,3 +23,7 @@ No scaler/classifier fit, validation scoring, test scoring, distillation or full
 Real-audio transfer is not configured for the initial synthetic run. It needs explicit permission for the chosen storage and key handling before any upload. The original FMA ZIP is not committed or fetched from an external music source. A future real-data run must consume only user-provided data through an authorized storage location, preserve the fixed manifest and use resumable chunks comfortably below the six-hour job limit. A completed synthetic benchmark alone does not start those chunks.
 
 Source and revision: `m-a-p/MERT-v1-95M`, `11578f29d5e7d7630ffa613f850abe1dbcd6141b`. License CC-BY-NC-4.0; see the original model card and `preflight_provenance.json`.
+
+## Observed result
+
+The [first manual project run](https://github.com/73952id/ML_73952/actions/runs/52157971313) completed successfully. Median model compute was 2.51 seconds per three-excerpt synthetic example on four Linux CPUs. This suggests roughly five hours of model compute for train/validation, excluding real data transfer and decoding. The report is saved permanently in [results/teacher/runner/](results/teacher/runner/README.md). No user audio was uploaded and no full extraction was started. Main and labs were unchanged.
