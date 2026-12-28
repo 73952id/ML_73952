@@ -6,7 +6,7 @@ on:
       input_kind:
         description: Preflight or authorized train-validation extraction
         type: choice
-        options: [synthetic, real, extract, layerwise, layerwise-train, final-replay]
+        options: [synthetic, real, extract, layerwise, layerwise-train, final-replay, distill]
         default: synthetic
       shard:
         description: One ready extraction part, or all after full transfer
@@ -46,5 +46,11 @@ jobs:
   final-replay:
     if: inputs.input_kind == 'final-replay'
     uses: ./.github/workflows/project-mert-final-replay.yml
+    secrets:
+      PROJECT_MERT_DATA_KEY: ${{ secrets.PROJECT_MERT_DATA_KEY }}
+
+  distill:
+    if: inputs.input_kind == 'distill'
+    uses: ./.github/workflows/project-student-distill.yml
     secrets:
       PROJECT_MERT_DATA_KEY: ${{ secrets.PROJECT_MERT_DATA_KEY }}
