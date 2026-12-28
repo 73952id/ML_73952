@@ -1,0 +1,9 @@
+# One residual CNN distillation
+
+Authorized correction: replace only the39,240-parameter student architecture with StudentCNNV2 (570,088 parameters;32/64/128 channels, residual blocks, BatchNorm,128-unit head). project/src/distill_residual.py differs from the original training source only in its student import and isolated output folder. All KD settings remain identical: chosen frozen epoch30 teacher, same cached inputs/IDs and training-only normalization, seed42, artist-balanced sampling, T=4, hard/soft0.5/0.5, label smoothing0.05, AdamW lr0.001 weight_decay0.001, batch64, max50 epochs, patience8, top400 correctness then macro-F1 checkpoint selection, original80% threshold rule. One run, no search, test or automatic extra attempts.
+
+The existing teacher/student feature artifacts are reused. The teacher is retrieved from its existing artifact, hash-checked and frozen. Only training-track targets enter the loss. All weights and results go to results/student_residual_distillation/, never to the existing predictor or previous student. Previous student is snapshotted under checkpoints/student65; preserved79.75% teacher snapshot and final82.25% teacher remain unchanged. preservation hashes are in results/student_diagnosis/residual_preservation.json.
+
+Technical checks on the untrained architecture found2.36MB export and preliminary ready-input CPU p95 about12.8ms. These are not quality results or final trained deployment measurements. Increased capacity may help the observed underfitting but does not guarantee80% at50% coverage. After the run, evaluate all-track validation metrics, top400 and the selected student threshold; then review before INT8 or final test.
+
+Stage6 running; stages7–9 pending. No new extraction, temperature sweep, matched control fit or architecture grid is included.
