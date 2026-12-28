@@ -17,7 +17,7 @@ concurrency:
 jobs:
   distill:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 330
     env:
       PYTHONUNBUFFERED: '1'
       OMP_NUM_THREADS: '4'
