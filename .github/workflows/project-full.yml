@@ -6,7 +6,7 @@ on:
       input_kind:
         description: Preflight or authorized train-validation extraction
         type: choice
-        options: [synthetic, real, extract, layerwise, layerwise-train, final-replay, distill, distill-residual]
+        options: [synthetic, real, extract, layerwise, layerwise-train, final-replay, distill, distill-residual, distill-labelaware]
         default: synthetic
       shard:
         description: One ready extraction part, or all after full transfer
@@ -58,5 +58,11 @@ jobs:
   distill-residual:
     if: inputs.input_kind == 'distill-residual'
     uses: ./.github/workflows/project-student-residual.yml
+    secrets:
+      PROJECT_MERT_DATA_KEY: ${{ secrets.PROJECT_MERT_DATA_KEY }}
+
+  distill-labelaware:
+    if: inputs.input_kind == 'distill-labelaware'
+    uses: ./.github/workflows/project-student-labelaware.yml
     secrets:
       PROJECT_MERT_DATA_KEY: ${{ secrets.PROJECT_MERT_DATA_KEY }}
