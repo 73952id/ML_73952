@@ -6,7 +6,7 @@ on:
       input_kind:
         description: Preflight or authorized train-validation extraction
         type: choice
-        options: [synthetic, real, extract]
+        options: [synthetic, real, extract, layerwise]
         default: synthetic
       shard:
         description: One ready extraction part, or all after full transfer
@@ -17,7 +17,7 @@ permissions:
   actions: read
 jobs:
   preflight:
-    if: inputs.input_kind != 'extract'
+    if: inputs.input_kind == 'synthetic' || inputs.input_kind == 'real'
     uses: ./.github/workflows/project-mert-preflight.yml
     with:
       input_kind: ${{ inputs.input_kind }}
@@ -28,5 +28,11 @@ jobs:
     uses: ./.github/workflows/project-mert-extract.yml
     with:
       shard: ${{ inputs.shard }}
+    secrets:
+      PROJECT_MERT_DATA_KEY: ${{ secrets.PROJECT_MERT_DATA_KEY }}
+
+  layerwise:
+    if: inputs.input_kind == 'layerwise'
+    uses: ./.github/workflows/project-mert-layerwise.yml
     secrets:
       PROJECT_MERT_DATA_KEY: ${{ secrets.PROJECT_MERT_DATA_KEY }}

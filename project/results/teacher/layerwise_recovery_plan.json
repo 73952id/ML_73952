@@ -1,0 +1,47 @@
+{
+  "status": "architecture_prepared_not_trained",
+  "reason": "Current lossily pooled features plus linear heads and correctness gate have not met the target. Revisit task representation and train genre recognition rather than another acceptance rule.",
+  "evidence": "representation_audit.json verifies separate13x3x768 layer/excerpt features on three training tracks; no quality advantage was measured",
+  "extraction": {
+    "source": "existing owner-authorized encrypted Release",
+    "splits": [
+      "training",
+      "validation"
+    ],
+    "output_per_track": [
+      3,
+      13,
+      768
+    ],
+    "encoder": "same pinned frozen MERT",
+    "estimated_float32_cache_bytes": 861898752,
+    "test": false
+  },
+  "architecture": {
+    "layer_normalization": "per excerpt/layer vector",
+    "aggregation": "13 learned softmax layer weights",
+    "head": "768->128 ReLU dropout0.5 ->8, mean excerpt logits",
+    "seed": 42
+  },
+  "bounded_training": {
+    "runs": 1,
+    "max_epochs": 80,
+    "early_stop_patience": 8,
+    "selection": "validation macro-F1",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "loss": "cross entropy, label smoothing0.05",
+    "batch_size": 128,
+    "sampling": "same artist/genre-balanced training sampler",
+    "search": false
+  },
+  "evaluation": "same validation gate plus top400; no test, no distillation on failure",
+  "limitations": [
+    "Architecture is untrained; no claimed80% result",
+    "Equal pooling is irreversible but its causal quality cost remains unmeasured",
+    "These exact settings are a fixed engineering choice, not a proven optimum",
+    "Repeated validation inspection limits independence"
+  ],
+  "next_work": "Adapt encrypted shard extraction/checkpoint shapes to preserve layer/excerpt features, then run one bounded head training; old cache and all prior results preserved"
+}
