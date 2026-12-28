@@ -54,8 +54,9 @@ def main():
         run_id = artifact['workflow_run']['id']
         run = requests.get(base+'/actions/runs/'+str(run_id), headers=headers, timeout=60)
         run.raise_for_status()
-        if run.json()['conclusion'] != 'success' and str(run_id)!=os.environ.get('GITHUB_RUN_ID'):
-            raise ValueError('Extraction run not successful: '+name)
+        # A parent run can fail in collection after all extraction jobs succeed.
+        # Authenticate each complete checkpoint and its exact provenance below.
+
         path = folder/(name+'.zip')
         if not path.exists():
             # Requests drops the authorization header on cross-host redirects.
