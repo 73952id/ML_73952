@@ -6,7 +6,7 @@ on:
       input_kind:
         description: Preflight or authorized train-validation extraction
         type: choice
-        options: [synthetic, real, extract, layerwise, layerwise-train, final-replay, distill, distill-residual, distill-labelaware, distill-features, distill-mn10]
+        options: [synthetic, real, extract, layerwise, layerwise-train, final-replay, distill, distill-residual, distill-labelaware, distill-features, distill-mn10, qat-mn10]
         default: synthetic
       shard:
         description: One ready extraction part, or all after full transfer
@@ -76,5 +76,11 @@ jobs:
   distill-mn10:
     if: inputs.input_kind == 'distill-mn10'
     uses: ./.github/workflows/project-student-mn10.yml
+    secrets:
+      PROJECT_MERT_DATA_KEY: ${{ secrets.PROJECT_MERT_DATA_KEY }}
+
+  qat-mn10:
+    if: inputs.input_kind == 'qat-mn10'
+    uses: ./.github/workflows/project-mn10-qat.yml
     secrets:
       PROJECT_MERT_DATA_KEY: ${{ secrets.PROJECT_MERT_DATA_KEY }}

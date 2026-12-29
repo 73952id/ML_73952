@@ -1,0 +1,51 @@
+name: Project MN10 single QAT
+on:
+  workflow_call:
+    secrets:
+      PROJECT_MERT_DATA_KEY:
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: project-mn10-single-qat
+  cancel-in-progress: false
+jobs:
+  qat:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install torch==2.3.1 torchvision==0.18.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r project/requirements.txt PyNaCl==1.5.0 requests==2.32.3
+      - name: Download preserved FP32 MN10 source
+        uses: actions/download-artifact@v4
+        with:
+          name: project-student-mn10-distillation
+          run-id: 52525738198
+          github-token: ${{ github.token }}
+          path: project/.runtime/qat_source/
+      - name: Prepare train and validation spectrograms only
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROJECT_MERT_DATA_KEY: ${{ secrets.PROJECT_MERT_DATA_KEY }}
+        run: python -m project.src.mn10_qat_prepare
+      - name: Check QAT gradients, frozen BN and real INT8 conversion
+        run: python -m unittest project.tests.test_mn10_qat
+      - name: One QAT, at most five epochs, real INT8 validation each epoch
+        run: python -m project.src.mn10_qat
+      - name: Preserve QAT models and validation-only results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-mn10-qat
+          path: project/results/mn10_qat/
+          retention-days: 30
