@@ -1,0 +1,60 @@
+name: Project MN10 MERT feature distillation
+on:
+  workflow_call:
+    inputs:
+      shard:
+        type: string
+        default: all
+    secrets:
+      PROJECT_MERT_DATA_KEY:
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: project-student-mn10-training
+  cancel-in-progress: false
+jobs:
+  distill:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install torch==2.3.1 torchvision==0.18.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r project/requirements.txt PyNaCl==1.5.0 requests==2.32.3
+      - name: Read chosen frozen teacher from existing artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: mert-final-replay-quality
+          run-id: 52271289158
+          github-token: ${{ github.token }}
+          path: project/.runtime/distillation_teacher/
+      - name: Collect verified teacher representations
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROJECT_MERT_DATA_KEY: ${{ secrets.PROJECT_MERT_DATA_KEY }}
+        run: python -m project.src.teacher_layer_collect
+      - name: Prepare frozen MN10 prefix from authorized train-validation audio
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROJECT_MERT_DATA_KEY: ${{ secrets.PROJECT_MERT_DATA_KEY }}
+        run: python -m project.src.mn10_prepare
+      - name: Check frozen prefix, gradient flow and deployable export
+        run: python -m unittest project.tests.test_mn10_student project.tests.test_feature_distillation
+      - name: One MN10 distillation fit, validation only
+        run: python -m project.src.distill_mn10
+      - name: Retain student model and validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-student-mn10-distillation
+          path: project/results/student_mn10_distillation/
+          retention-days: 30
