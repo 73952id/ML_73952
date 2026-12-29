@@ -1,4 +1,4 @@
-"""Untrained candidate for one capacity correction; not the active predictor."""
+"""Residual CNN architecture; activation is controlled explicitly by the model registry."""
 import torch
 from torch import nn
 
