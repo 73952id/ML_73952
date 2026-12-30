@@ -50,7 +50,7 @@ class QATStudent(nn.Module):
     def forward(self, x):
         n, clips = x.shape[:2]
         z = self.backbone(x.flatten(0, 1).contiguous(memory_format=torch.channels_last))
-        z = z.mean(dim=(-2, -1)).reshape(n, clips, 960).mean(1)
+        z = z.mean(dim=(-2, -1)).reshape(n, clips, self.head[0].normalized_shape[0]).mean(1)
         return self.head(z)
 
 
@@ -214,4 +214,16 @@ def benchmark(script, cache):
 
 
 if __name__=='__main__':
-    run()
+    import os
+    if os.getenv('GITHUB_REF') == 'refs/heads/codex/project-mn10-kd-qat-once':
+        if os.getenv('GITHUB_RUN_ATTEMPT') != '1':
+            raise RuntimeError('One MN10 KD-QAT attempt allowed')
+        from .mn10_kd_qat import run as distill_once
+        distill_once()
+    elif os.getenv('GITHUB_REF') == 'refs/heads/codex/project-mn05-once':
+        if os.getenv('GITHUB_RUN_ATTEMPT') != '1':
+            raise RuntimeError('MN05 is limited to one attempt')
+        from .mn05_distill import main
+        main()
+    else:
+        run()
