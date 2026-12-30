@@ -1,0 +1,31 @@
+{
+  "p95_ms": 32.72621,
+  "p50_ms": 29.110599999999998,
+  "calls": 800,
+  "warmups": 30,
+  "distinct_validation_tracks": 800,
+  "training_calibration_tracks": 32,
+  "clips": 3,
+  "threads_per_worker": 3,
+  "workers": 3,
+  "shape": [
+    1,
+    3,
+    1,
+    64,
+    500
+  ],
+  "engine": "fbgemm",
+  "int8_convolutions": 46,
+  "model_bytes": 1293668,
+  "model_sha256": "ca8c8e6f21238c0e1596751dfd6eb95b9a925eb31c26c5bd3fd7ae885c4d370f",
+  "test_used": false,
+  "scope": "Three ready spectrograms through softmax, one track per call",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "torch_version": "2.3.1+cpu",
+  "speed_gate_passed": true,
+  "training_started": false,
+  "student_head": "untrained",
+  "limit_ms": 40
+}
